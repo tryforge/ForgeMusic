@@ -1,45 +1,42 @@
-/**
- * The list including the names of valid filters.
- */
-export enum FFMPEGFilters {
-    Bassboost_low = 'Bassboost_low',
-    Bassboost = 'Bassboost',
-    Bassboost_high = 'Bassboost_high',
-    '8d' = '8d',
-    Vaporwave = 'Vaporwave',
-    Nightcore = 'Nightcore',
-    Lofi = 'Lofi',
-    Phaser = 'Phaser',
-    Tremolo = 'Tremolo',
-    Vibrato = 'Vibrato',
-    Reverse = 'Reverse',
-    Treble = 'Treble',
-    Normalizer2 = 'Normalizer2',
-    Normalizer = 'Normalizer',
-    Surrounding = 'Surrounding',
-    Pulsator = 'Pulsator',
-    Subboost = 'Subboost',
-    Karaoke = 'Karaoke',
-    Flanger = 'Flanger',
-    Gate = 'Gate',
-    Haas = 'Haas',
-    Mcompand = 'Mcompand',
-    Mono = 'Mono',
-    Mstlr = 'Mstlr',
-    Mstrr = 'Mstrr',
-    Compressor = 'Compressor',
-    Expander = 'Expander',
-    Softlimiter = 'Softlimiter',
-    Chorus = 'Chorus',
-    Chorus2d = 'Chorus2d',
-    Chorus3d = 'Chorus3d',
-    Fadein = 'Fadein',
-    Dim = 'Dim',
-    Earrape = 'Earrape',
-    Silenceremove = 'Silenceremove',
-}
+/*
+* SPDX-License-Identifier: LGPL-3.0-or-later
+* Copyright © 2026 BotForge
+*/
 
-/**
- * Capture pattern for song placeholders.
- */
-export const PLACEHOLDER_PATTERN = /\{[a-zA-Z0-9._]+(?:\.[a-zA-Z0-9._]+)*\}/g
+export enum FFMPEGFilter {
+    Bassboost = "bassboost",
+    BassboostLow = "bassboost_low",
+    BassboostHigh = "bassboost_high",
+    "8D" = "8D",
+    Vaporwave = "vaporwave",
+    Nightcore = "nightcore",
+    Lofi = "lofi",
+    Phaser = "phaser",
+    Tremolo = "tremolo",
+    Vibrato = "vibrato",
+    Reverse = "reverse",
+    Treble = "treble",
+    Normalizer = "normalizer",
+    Normalizer2 = "normalizer2",
+    Surrounding = "surrounding",
+    Pulsator = "pulsator",
+    Subboost = "subboost",
+    Karaoke = "karaoke",
+    Flanger = "flanger",
+    Gate = "gate",
+    Haas = "haas",
+    Mcompand = "mcompand",
+    Mono = "mono",
+    Mstlr = "mstlr",
+    Mstrr = "mstrr",
+    Compressor = "compressor",
+    Expander = "expander",
+    Softlimiter = "softlimiter",
+    Chorus = "chorus",
+    Chorus2d = "chorus2d",
+    Chorus3d = "chorus3d",
+    Fadein = "fadein",
+    Dim = "dim",
+    Earrape = "earrape",
+    Silenceremove = "silenceremove",
+}

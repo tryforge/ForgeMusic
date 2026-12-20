@@ -1,30 +1,33 @@
-import { MusicEventHandler } from '@handlers/MusicEventHandler'
-import { Context, Interpreter } from '@tryforge/forgescript'
-import { ForgeMusic } from '@structures/ForgeMusic'
-import { GuildQueueEvent } from 'discord-player'
+/*
+* SPDX-License-Identifier: LGPL-3.0-or-later
+* Copyright © 2026 BotForge
+*/
 
+import { Interpreter } from "@tryforge/forgescript"
+import { MusicEventHandler } from "../handlers/MusicEventHandler"
+import { Context } from "../structures/Context"
+// Bulk
 export default new MusicEventHandler({
-    name: GuildQueueEvent.AudioTracksAdd,
-    description: 'Executed when multiple audio track are added to the queue.',
+    name: "audioTracksAdd",
+    version: "1.0.0",
+    description: "Emitted when multiple audio track are added to the queue",
     async listener(queue, tracks) {
-        const commands = this.getExtension(ForgeMusic).commands.get(
-            GuildQueueEvent.AudioTracksAdd
-        )
-        if (!commands) return
+        const commands = this.music.commands.get("audioTracksAdd")
 
         for (const command of commands) {
-            const context = new Context({
-                obj: queue.metadata.text,
+            const ctx = new Context({
+                obj: {
+                    channel: queue.metadata.text,
+                    guild: queue.guild,
+                    queue,
+                    tracks
+                },
                 client: this,
                 command,
-                environment: { queue, tracks },
                 data: command.compiled.code,
             })
 
-            await this.getExtension(ForgeMusic).player.context.provide(
-                context,
-                () => Interpreter.run(context)
-            )
+            Interpreter.run(ctx)
         }
     },
 })

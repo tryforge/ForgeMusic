@@ -1,33 +1,38 @@
-import { MusicEventHandler } from '@handlers/MusicEventHandler'
-import { Context, Interpreter } from '@tryforge/forgescript'
-import { ForgeMusic } from '@structures/ForgeMusic'
-import { GuildQueueEvent } from 'discord-player'
+/*
+* SPDX-License-Identifier: LGPL-3.0-or-later
+* Copyright © 2026 BotForge
+*/
 
-/**
- * The event should be listen to.
- */
-const eventName = GuildQueueEvent.EqualizerUpdate
+import { Interpreter } from "@tryforge/forgescript"
+import { MusicEventHandler } from "../handlers/MusicEventHandler"
+import { Context } from "../structures/Context"
 
 export default new MusicEventHandler({
-    name: eventName,
-    description: 'Executed when equalizer config is updated.',
+    name: "equalizerUpdate",
+    version: "1.0.0",
+    description: "Emitted when equalizer config is updated",
     async listener(queue, oldFilters, newFilters) {
-        const commands = this.getExtension(ForgeMusic).commands.get(eventName)
-        if (!commands) return
+        const commands = this.music.commands.get("equalizerUpdate")
 
         for (const command of commands) {
-            const context = new Context({
-                obj: queue.metadata.text,
+            const ctx = new Context({
+                obj: {
+                    channel: queue.metadata.text,
+                    guild: queue.guild,
+                    queue
+                },
                 client: this,
                 command,
-                environment: { queue, oldFilters, newFilters },
+                states: {
+                    filters: {
+                        new: newFilters,
+                        old: oldFilters
+                    }
+                },
                 data: command.compiled.code,
             })
 
-            await this.getExtension(ForgeMusic).player.context.provide(
-                context,
-                () => Interpreter.run(context)
-            )
+            Interpreter.run(ctx)
         }
     },
 })

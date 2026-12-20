@@ -1,33 +1,36 @@
-import { Arg, ArgType, NativeFunction } from '@tryforge/forgescript'
-import { FFMPEGFilters } from '@utils/constants'
-import { useQueue } from 'discord-player'
+/*
+* SPDX-License-Identifier: LGPL-3.0-or-later
+* Copyright © 2026 BotForge
+*/
+
+import { ArgType, NativeFunction } from "@tryforge/forgescript"
+import { FFMPEGFilter } from "../utils/constants"
 
 export default new NativeFunction({
-    name: '$isFilterEnabled',
-    version: '1.0.0',
-    description: 'Check whether the provided filter is enabled.',
+    name: "$isFilterEnabled",
+    version: "1.0.0",
+    description: "Checks whether the provided filter is enabled",
     brackets: true,
     unwrap: true,
     args: [
-        Arg.requiredEnum(
-            FFMPEGFilters,
-            'Filters',
-            'Filter names to be toggled.'
-        ),
+        {
+            name: "guild ID",
+            description: "The guild to pull queue from",
+            required: true,
+            rest: false,
+            type: ArgType.Guild,
+        },
+        {
+            name: "filter",
+            description: "The filter to check",
+            required: true,
+            rest: false,
+            type: ArgType.Enum,
+            enum: FFMPEGFilter,
+        },
     ],
     output: ArgType.Boolean,
-    async execute(ctx, [filter]) {
-        const queue = useQueue(ctx.guild.id)
-        if (!queue) return this.customError('No queue found.')
-
-        const allFilters = queue.filters.ffmpeg
-            .getFiltersEnabled()
-            .concat(queue.filters.ffmpeg.getFiltersDisabled())
-
-        const foundFilter = allFilters.find(
-            (fil) => fil.toLowerCase() === filter.toLowerCase()
-        )
-
-        return this.success(queue.filters.ffmpeg.isEnabled(foundFilter))
+    execute(ctx, [guild, filter]) {
+        return this.success(!!ctx.client.music.getQueue(guild)?.filters.ffmpeg.isEnabled(filter))
     },
 })

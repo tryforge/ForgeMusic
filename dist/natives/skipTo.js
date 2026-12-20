@@ -1,19 +1,35 @@
 "use strict";
+/*
+* SPDX-License-Identifier: LGPL-3.0-or-later
+* Copyright © 2026 BotForge
+*/
 Object.defineProperty(exports, "__esModule", { value: true });
 const forgescript_1 = require("@tryforge/forgescript");
-const discord_player_1 = require("discord-player");
 exports.default = new forgescript_1.NativeFunction({
-    name: '$skipTo',
-    version: '1.0.0',
-    description: 'Skip the current track to the given position.',
+    name: "$skipTo",
+    version: "1.0.0",
+    description: "Skips the current track to given position, returns bool",
     brackets: true,
     unwrap: true,
-    args: [forgescript_1.Arg.requiredNumber('Position', 'The track position to be played.')],
+    args: [
+        {
+            name: "guild ID",
+            description: "The guild to pull queue from",
+            required: true,
+            rest: false,
+            type: forgescript_1.ArgType.Guild,
+        },
+        {
+            name: "position",
+            description: "The position of the track to play",
+            required: true,
+            rest: false,
+            type: forgescript_1.ArgType.Number,
+        },
+    ],
     output: forgescript_1.ArgType.Boolean,
-    execute(ctx, [position]) {
-        const queue = (0, discord_player_1.useQueue)(ctx.guild.id);
-        if (!queue)
-            return this.customError('No queue found.');
-        return this.success(queue.node.skipTo(position));
+    execute(ctx, [guild, position]) {
+        return this.success(!!ctx.client.music.getQueue(guild)?.node.skipTo(position));
     },
 });
+//# sourceMappingURL=skipTo.js.map

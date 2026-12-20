@@ -1,14 +1,28 @@
 "use strict";
+/*
+* SPDX-License-Identifier: LGPL-3.0-or-later
+* Copyright © 2026 BotForge
+*/
 Object.defineProperty(exports, "__esModule", { value: true });
 const forgescript_1 = require("@tryforge/forgescript");
-const discord_player_1 = require("discord-player");
 exports.default = new forgescript_1.NativeFunction({
-    name: '$queuePing',
-    version: '1.0.0',
-    description: 'Returns the latency of the current guild queue.',
-    unwrap: false,
+    name: "$queuePing",
+    version: "1.0.0",
+    description: "Returns the latency of the queue",
+    brackets: false,
+    unwrap: true,
+    args: [
+        {
+            name: "guild ID",
+            description: "The guild to pull queue from",
+            required: true,
+            rest: false,
+            type: forgescript_1.ArgType.Guild,
+        },
+    ],
     output: forgescript_1.ArgType.Number,
-    execute(ctx) {
-        return this.success((0, discord_player_1.useQueue)(ctx.guild.id).ping);
+    execute(ctx, [guild]) {
+        return this.success(ctx.client.music.getQueue(guild ?? ctx.guild)?.ping ?? 0);
     },
 });
+//# sourceMappingURL=queuePing.js.map

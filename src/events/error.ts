@@ -1,30 +1,33 @@
-import { MusicEventHandler } from '@handlers/MusicEventHandler'
-import { Context, Interpreter } from '@tryforge/forgescript'
-import { ForgeMusic } from '@structures/ForgeMusic'
-import { GuildQueueEvent } from 'discord-player'
+/*
+* SPDX-License-Identifier: LGPL-3.0-or-later
+* Copyright © 2026 BotForge
+*/
+
+import { Interpreter } from "@tryforge/forgescript"
+import { MusicEventHandler } from "../handlers/MusicEventHandler"
+import { Context } from "../structures/Context"
 
 export default new MusicEventHandler({
-    name: GuildQueueEvent.Error,
-    description: 'Executed when the queue encounters error.',
+    name: "error",
+    version: "1.0.0",
+    description: "Emitted when the queue encounters an error",
     async listener(queue, error) {
-        const commands = this.getExtension(ForgeMusic).commands.get(
-            GuildQueueEvent.Error
-        )
-        if (!commands) return
+        const commands = this.music.commands.get("error")
 
         for (const command of commands) {
-            const context = new Context({
-                obj: queue.metadata.text,
+            const ctx = new Context({
+                obj: {
+                    channel: queue.metadata.text,
+                    guild: queue.guild,
+                    queue
+                },
                 client: this,
                 command,
-                environment: { queue, error },
+                extras: error.message,
                 data: command.compiled.code,
             })
 
-            await this.getExtension(ForgeMusic).player.context.provide(
-                context,
-                () => Interpreter.run(context)
-            )
+            Interpreter.run(ctx)
         }
     },
 })

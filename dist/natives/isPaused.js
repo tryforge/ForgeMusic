@@ -1,17 +1,28 @@
 "use strict";
+/*
+* SPDX-License-Identifier: LGPL-3.0-or-later
+* Copyright © 2026 BotForge
+*/
 Object.defineProperty(exports, "__esModule", { value: true });
 const forgescript_1 = require("@tryforge/forgescript");
-const discord_player_1 = require("discord-player");
 exports.default = new forgescript_1.NativeFunction({
-    name: '$isPaused',
-    version: '1.0.0',
-    description: 'Check whether the music player is paused.',
-    unwrap: false,
+    name: "$isPaused",
+    version: "1.0.0",
+    description: "Returns whether the music player is paused",
+    brackets: false,
+    unwrap: true,
+    args: [
+        {
+            name: "guild ID",
+            description: "The guild to pull queue from",
+            required: true,
+            rest: false,
+            type: forgescript_1.ArgType.Guild,
+        },
+    ],
     output: forgescript_1.ArgType.Boolean,
-    execute(ctx) {
-        const queue = (0, discord_player_1.useQueue)(ctx.guild.id);
-        if (!queue)
-            return this.customError('No queue found.');
-        return this.success(queue.node.isPaused());
+    execute(ctx, [guild]) {
+        return this.success(!!ctx.client.music.getQueue(guild ?? ctx.guild)?.node.isPaused());
     },
 });
+//# sourceMappingURL=isPaused.js.map

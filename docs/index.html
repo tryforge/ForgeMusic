@@ -1,0 +1,315 @@
+<!DOCTYPE html><html class="default" lang="en" data-base="./"><head><meta charset="utf-8"/><meta http-equiv="x-ua-compatible" content="IE=edge"/><title>@tryforge/forge.music</title><meta name="description" content="Documentation for @tryforge/forge.music"/><meta name="viewport" content="width=device-width, initial-scale=1"/><link rel="stylesheet" href="assets/style.css"/><link rel="stylesheet" href="assets/highlight.css"/><script defer src="assets/main.js"></script><script async src="assets/icons.js" id="tsd-icons-script"></script><script async src="assets/search.js" id="tsd-search-script"></script><script async src="assets/navigation.js" id="tsd-nav-script"></script></head><body><script>document.documentElement.dataset.theme = localStorage.getItem("tsd-theme") || "os";document.body.style.display="none";setTimeout(() => window.app?app.showPage():document.body.style.removeProperty("display"),500)</script><header class="tsd-page-toolbar">
+<div class="tsd-toolbar-contents container"><a href="index.html" class="title">@tryforge/forge.music</a>
+<div id="tsd-toolbar-links"></div><button id="tsd-search-trigger" class="tsd-widget" aria-label="Search"><svg width="16" height="16" viewBox="0 0 16 16" fill="none" aria-hidden="true"><use href="assets/icons.svg#icon-search"></use></svg></button><dialog id="tsd-search" aria-label="Search"><input role="combobox" id="tsd-search-input" aria-controls="tsd-search-results" aria-autocomplete="list" aria-expanded="true" autocapitalize="off" autocomplete="off" placeholder="Search the docs" maxLength="100"/>
+<ul role="listbox" id="tsd-search-results"></ul>
+<div id="tsd-search-status" aria-live="polite" aria-atomic="true">
+<div>Preparing search index...</div></div></dialog><a href="#" class="tsd-widget menu" id="tsd-toolbar-menu-trigger" data-toggle="menu" aria-label="Menu"><svg width="16" height="16" viewBox="0 0 16 16" fill="none" aria-hidden="true"><use href="assets/icons.svg#icon-menu"></use></svg></a></div></header>
+<div class="container container-main">
+<div class="col-content">
+<div class="tsd-page-title">
+<h1>@tryforge/forge.music</h1></div>
+<div class="tsd-panel tsd-typography"><img src="https://i.imgur.com/Ew9MXaP.jpeg" align="right" height=100 width=100 alt="isologo" />
+<h1 id="forgemusic" class="tsd-anchor-link">ForgeMusic<a href="#forgemusic" aria-label="Permalink" class="tsd-anchor-icon"><svg viewBox="0 0 24 24" aria-hidden="true"><use href="assets/icons.svg#icon-anchor"></use></svg></a></h1>
+<p>A standard music library tailored for <a href="https://npmjs.com/package/@tryforge/forgescript">ForgeScript</a>.</p>
+<p><a href="https://github.com/tryforge/ForgeDB/"><img src="https://img.shields.io/github/package-json/v/tryforge/ForgeMusic/main?label=@tryforge/forge.music&color=5c16d4" alt="@tryforge/forge.music"></a>
+<a href="https://github.com/tryforge/ForgeScript/"><img src="https://img.shields.io/github/package-json/v/tryforge/ForgeScript/main?label=@tryforge/forgescript&color=5c16d4" alt="@tryforge/forgescript"></a>
+<a href="https://discord.gg/hcJgjzPvqb"><img src="https://img.shields.io/discord/739934735387721768?logo=discord" alt="Discord"></a></p>
+<hr>
+<h2 id="features" class="tsd-anchor-link">Features<a href="#features" aria-label="Permalink" class="tsd-anchor-icon"><svg viewBox="0 0 24 24" aria-hidden="true"><use href="assets/icons.svg#icon-anchor"></use></svg></a></h2>
+<ul>
+<li>Easy to use API.</li>
+<li>Various amount of events.</li>
+<li>Support for various filters.</li>
+<li>Support for most audio providers.</li>
+</ul>
+<hr>
+<h2 id="contents" class="tsd-anchor-link">Contents<a href="#contents" aria-label="Permalink" class="tsd-anchor-icon"><svg viewBox="0 0 24 24" aria-hidden="true"><use href="assets/icons.svg#icon-anchor"></use></svg></a></h2>
+<ol>
+<li><a href="#installation">Installation</a></li>
+<li><a href="#setup">Setup</a>
+<ol>
+<li><a href="#listening-events">Listening Events</a>
+<ol>
+<li><a href="#disallowed-events">Disallowed Events</a></li>
+</ol>
+</li>
+<li><a href="#commands">Commands</a>
+<ol>
+<li><a href="#event-data-types-and-interfaces">Event Data: Types and Interfaces</a>
+<ol>
+<li><a href="#example">Example</a></li>
+</ol>
+</li>
+</ol>
+</li>
+</ol>
+</li>
+<li><a href="#advices">Advices</a></li>
+<li><a href="#contributors">Contributors</a></li>
+</ol>
+<hr>
+<h2 id="installation" class="tsd-anchor-link">Installation<a href="#installation" aria-label="Permalink" class="tsd-anchor-icon"><svg viewBox="0 0 24 24" aria-hidden="true"><use href="assets/icons.svg#icon-anchor"></use></svg></a></h2>
+<p>In your project, navigate to your terminal and write the following command.</p>
+<pre><code class="bash"><span class="hl-0">npm</span><span class="hl-1"> </span><span class="hl-2">install</span><span class="hl-1"> </span><span class="hl-2">@tryforge/forge.music</span>
+</code><button type="button">Copy</button></pre>
+
+<p>If you are using another package manager than npm, Google how to install Node.js dependencies.</p>
+<hr>
+<h2 id="setup" class="tsd-anchor-link">Setup<a href="#setup" aria-label="Permalink" class="tsd-anchor-icon"><svg viewBox="0 0 24 24" aria-hidden="true"><use href="assets/icons.svg#icon-anchor"></use></svg></a></h2>
+<p>Now, you must require the <code>ForgeMusic</code> class in your main file.</p>
+<pre><code class="js"><span class="hl-3">const</span><span class="hl-1"> { </span><span class="hl-4">ForgeMusic</span><span class="hl-1"> } = </span><span class="hl-0">require</span><span class="hl-1">(</span><span class="hl-2">&#39;@tryforge/forge.music&#39;</span><span class="hl-1">)</span>
+</code><button type="button">Copy</button></pre>
+
+<p>As it is required, now you are allowed to create an instance of it.</p>
+<pre><code class="js"><span class="hl-3">const</span><span class="hl-1"> </span><span class="hl-4">music</span><span class="hl-1"> = </span><span class="hl-3">new</span><span class="hl-1"> </span><span class="hl-0">ForgeMusic</span><span class="hl-1">({</span><br/><span class="hl-1">    </span><span class="hl-5">events:</span><span class="hl-1"> [],</span><br/><span class="hl-1">})</span>
+</code><button type="button">Copy</button></pre>
+
+<p>Now, extension is defined and ready to be attached to the client.</p>
+<pre><code class="js"><span class="hl-3">const</span><span class="hl-1"> </span><span class="hl-4">client</span><span class="hl-1"> = </span><span class="hl-3">new</span><span class="hl-1"> </span><span class="hl-0">ForgeClient</span><span class="hl-1">({</span><br/><span class="hl-1">    </span><span class="hl-5">extensions:</span><span class="hl-1"> [</span><span class="hl-5">music</span><span class="hl-1">],</span><br/><span class="hl-1">    </span><span class="hl-6">// ...client options</span><br/><span class="hl-1">})</span>
+</code><button type="button">Copy</button></pre>
+
+<div class="tsd-alert tsd-alert-caution"><div class="tsd-alert-title"><svg width="16" height="16" viewBox="0 0 16 16" aria-hidden="true"><use href="assets/icons.svg#icon-alertCaution"></use></svg><span>Caution</span></div><p>
+Your <code>ForgeClient</code> instance requires the following intent in order for ForgeMusic to work: <strong>GuildVoiceStates</strong>.</p>
+</div>
+<h3 id="listening-events" class="tsd-anchor-link">Listening Events<a href="#listening-events" aria-label="Permalink" class="tsd-anchor-icon"><svg viewBox="0 0 24 24" aria-hidden="true"><use href="assets/icons.svg#icon-anchor"></use></svg></a></h3>
+<p>ForgeMusic provides a simple interface to declare the events to listen to.
+First, we need to require the <code>GuildQueueEvent</code> enumerator.</p>
+<pre><code class="js"><span class="hl-3">const</span><span class="hl-1"> { </span><span class="hl-4">ForgeMusic</span><span class="hl-1">, </span><span class="hl-4">GuildQueueEvent</span><span class="hl-1"> } = </span><span class="hl-0">require</span><span class="hl-1">(</span><span class="hl-2">&#39;@tryforge/forge.music&#39;</span><span class="hl-1">)</span>
+</code><button type="button">Copy</button></pre>
+
+<p>As it is required, now you must pass an array of values of this enumerator under <code>events</code> property in ForgeMusic constructor.</p>
+<pre><code class="js"><span class="hl-3">const</span><span class="hl-1"> </span><span class="hl-4">music</span><span class="hl-1"> = </span><span class="hl-3">new</span><span class="hl-1"> </span><span class="hl-0">ForgeMusic</span><span class="hl-1">({</span><br/><span class="hl-1">    </span><span class="hl-5">events:</span><span class="hl-1"> [</span><br/><span class="hl-1">        </span><span class="hl-5">GuildQueueEvent</span><span class="hl-1">.</span><span class="hl-5">PlayerFinish</span><span class="hl-1">,</span><br/><span class="hl-1">        </span><span class="hl-5">GuildQueueEvent</span><span class="hl-1">.</span><span class="hl-5">PlayerStart</span><span class="hl-1">,</span><br/><span class="hl-1">        </span><span class="hl-5">GuildQueueEvent</span><span class="hl-1">.</span><span class="hl-5">PlayerError</span><span class="hl-1">,</span><br/><span class="hl-1">        </span><span class="hl-5">GuildQueueEvent</span><span class="hl-1">.</span><span class="hl-5">Error</span><span class="hl-1">,</span><br/><span class="hl-1">    ],</span><br/><span class="hl-1">})</span>
+</code><button type="button">Copy</button></pre>
+
+<p>Current setup must look like this.</p>
+<pre><code class="js"><span class="hl-3">const</span><span class="hl-1"> { </span><span class="hl-4">ForgeMusic</span><span class="hl-1">, </span><span class="hl-4">GuildQueueEvent</span><span class="hl-1"> } = </span><span class="hl-0">require</span><span class="hl-1">(</span><span class="hl-2">&#39;@tryforge/forge.music&#39;</span><span class="hl-1">)</span><br/><span class="hl-3">const</span><span class="hl-1"> </span><span class="hl-4">music</span><span class="hl-1"> = </span><span class="hl-3">new</span><span class="hl-1"> </span><span class="hl-0">ForgeMusic</span><span class="hl-1">({</span><br/><span class="hl-1">    </span><span class="hl-5">events:</span><span class="hl-1"> [</span><br/><span class="hl-1">        </span><span class="hl-5">GuildQueueEvent</span><span class="hl-1">.</span><span class="hl-5">PlayerFinish</span><span class="hl-1">,</span><br/><span class="hl-1">        </span><span class="hl-5">GuildQueueEvent</span><span class="hl-1">.</span><span class="hl-5">PlayerStart</span><span class="hl-1">,</span><br/><span class="hl-1">        </span><span class="hl-5">GuildQueueEvent</span><span class="hl-1">.</span><span class="hl-5">PlayerError</span><span class="hl-1">,</span><br/><span class="hl-1">        </span><span class="hl-5">GuildQueueEvent</span><span class="hl-1">.</span><span class="hl-5">Error</span><span class="hl-1">,</span><br/><span class="hl-1">    ],</span><br/><span class="hl-1">})</span><br/><br/><span class="hl-3">const</span><span class="hl-1"> </span><span class="hl-4">client</span><span class="hl-1"> = </span><span class="hl-3">new</span><span class="hl-1"> </span><span class="hl-0">ForgeClient</span><span class="hl-1">({</span><br/><span class="hl-1">    </span><span class="hl-5">extensions:</span><span class="hl-1"> [</span><span class="hl-5">music</span><span class="hl-1">],</span><br/><span class="hl-1">    </span><span class="hl-6">// ...client options</span><br/><span class="hl-1">})</span>
+</code><button type="button">Copy</button></pre>
+
+<h4 id="disallowed-events" class="tsd-anchor-link">Disallowed Events<a href="#disallowed-events" aria-label="Permalink" class="tsd-anchor-icon"><svg viewBox="0 0 24 24" aria-hidden="true"><use href="assets/icons.svg#icon-anchor"></use></svg></a></h4>
+<p>The following events are not supported by the extension.</p>
+<ul>
+<li>VoiceStateUpdate</li>
+<li>WillAutoPlay</li>
+<li>WillPlayTrack</li>
+</ul>
+<h3 id="commands" class="tsd-anchor-link">Commands<a href="#commands" aria-label="Permalink" class="tsd-anchor-icon"><svg viewBox="0 0 24 24" aria-hidden="true"><use href="assets/icons.svg#icon-anchor"></use></svg></a></h3>
+<p>To add event commands, ForgeMusic provides an integrated command manager to take care of this.
+You must define your commands after your ForgeClient definition to prevent errors.</p>
+<pre><code class="js"><span class="hl-6">// Adding directly.</span><br/><span class="hl-5">music</span><span class="hl-1">.</span><span class="hl-5">commands</span><span class="hl-1">.</span><span class="hl-0">add</span><span class="hl-1">({</span><br/><span class="hl-1">    </span><span class="hl-5">name:</span><span class="hl-1"> </span><span class="hl-2">&#39;commandName&#39;</span><span class="hl-1">,</span><br/><span class="hl-1">    </span><span class="hl-5">type:</span><span class="hl-1"> </span><span class="hl-5">GuildQueueEvent</span><span class="hl-1">.</span><span class="hl-5">PlayerStart</span><span class="hl-1">,</span><br/><span class="hl-1">    </span><span class="hl-5">code:</span><span class="hl-1"> </span><span class="hl-2">&#39;$log[A track started playing.]&#39;</span><span class="hl-1">,</span><br/><span class="hl-1">})</span><br/><br/><span class="hl-6">// Loading from a path tree.</span><br/><span class="hl-5">music</span><span class="hl-1">.</span><span class="hl-5">commands</span><span class="hl-1">.</span><span class="hl-0">load</span><span class="hl-1">(</span><span class="hl-2">&#39;./path/to/commands&#39;</span><span class="hl-1">)</span>
+</code><button type="button">Copy</button></pre>
+
+<h4 id="event-data-types-and-interfaces" class="tsd-anchor-link">Event Data: Types and Interfaces<a href="#event-data-types-and-interfaces" aria-label="Permalink" class="tsd-anchor-icon"><svg viewBox="0 0 24 24" aria-hidden="true"><use href="assets/icons.svg#icon-anchor"></use></svg></a></h4>
+<p>In each music event, you can access to that event data using the JSON Dump (<a href="https://github.com/tryforge/ForgeScript/blob/main/src%2Fnative%2Fvariable%2Fenv.ts">$env</a>).
+The following, is a list of event with its accessible properties.</p>
+<ul>
+<li><a href="https://github.com/tryforge/ForgeMusic/blob/main/src%2Fevents%2FaudioFiltersUpdate.ts">AudioFiltersUpdate</a>
+<ul>
+<li><code>queue</code>: <a href="https://discord-player.js.org/docs/discord-player/class/GuildQueue">GuildQueue</a></li>
+<li><code>oldFilters</code>: <a href="https://discord-player.js.org/docs/discord-player/type/FiltersName">FiltersName</a></li>
+<li><code>newFilters</code>: <a href="https://discord-player.js.org/docs/discord-player/type/FiltersName">FiltersName</a></li>
+</ul>
+</li>
+<li><a href="https://github.com/tryforge/ForgeMusic/blob/main/src%2Fevents%2FaudioTrackAdd.ts">AudioTrackAdd</a>
+<ul>
+<li><code>queue</code>: <a href="https://discord-player.js.org/docs/discord-player/class/GuildQueue">GuildQueue</a></li>
+<li><code>track</code>: <a href="https://discord-player.js.org/docs/discord-player/class/Track">Track</a></li>
+</ul>
+</li>
+<li><a href="https://github.com/tryforge/ForgeMusic/blob/main/src%2Fevents%2FaudioTrackRemove.ts">AudioTrackRemove</a>
+<ul>
+<li><code>queue</code>: <a href="https://discord-player.js.org/docs/discord-player/class/GuildQueue">GuildQueue</a></li>
+<li><code>track</code>: <a href="https://discord-player.js.org/docs/discord-player/class/Track">Track</a></li>
+</ul>
+</li>
+<li><a href="https://github.com/tryforge/ForgeMusic/blob/main/src%2Fevents%2FbiquadFiltersUpdate.ts">BiquadFiltersUpdate</a>
+<ul>
+<li><code>queue</code>: <a href="https://discord-player.js.org/docs/discord-player/class/GuildQueue">GuildQueue</a></li>
+<li><code>oldFilters</code>: <a href="https://discord-player.js.org/docs/discord-player/type/BiquadFilters">BiquadFilters</a>
+<ul>
+<li><code>newFilters</code>: <a href="https://discord-player.js.org/docs/discord-player/type/BiquadFilters">BiquadFilters</a></li>
+</ul>
+</li>
+</ul>
+</li>
+<li><a href="https://github.com/tryforge/ForgeMusic/blob/main/src%2Fevents%2FchannelPopulate.ts">ChannelPopulate</a>
+<ul>
+<li><code>queue</code>: <a href="https://discord-player.js.org/docs/discord-player/class/GuildQueue">GuildQueue</a></li>
+</ul>
+</li>
+<li><a href="https://github.com/tryforge/ForgeMusic/blob/main/src%2Fevents%2Fconnection.ts">Connection</a>
+<ul>
+<li><code>queue</code>: <a href="https://discord-player.js.org/docs/discord-player/class/GuildQueue">GuildQueue</a></li>
+</ul>
+</li>
+<li><a href="https://github.com/tryforge/ForgeMusic/blob/main/src%2Fevents%2FconnectionDestroyed.ts">ConnectionDestroyed</a>
+<ul>
+<li><code>queue</code>: <a href="https://discord-player.js.org/docs/discord-player/class/GuildQueue">GuildQueue</a></li>
+</ul>
+</li>
+<li><a href="https://github.com/tryforge/ForgeMusic/blob/main/src%2Fevents%2Fdebug.ts">Debug</a>
+<ul>
+<li><code>queue</code>: <a href="https://discord-player.js.org/docs/discord-player/class/GuildQueue">GuildQueue</a></li>
+<li><code>message</code>: string</li>
+</ul>
+</li>
+<li><a href="https://github.com/tryforge/ForgeMusic/blob/main/src%2Fevents%2Fdisconnect.ts">Disconnect</a>
+<ul>
+<li><code>queue</code>: <a href="https://discord-player.js.org/docs/discord-player/class/GuildQueue">GuildQueue</a></li>
+</ul>
+</li>
+<li><a href="https://github.com/tryforge/ForgeMusic/blob/main/src%2Fevents%2FdspUpdate.ts">DSPUpdate</a>
+<ul>
+<li><code>queue</code>: <a href="https://discord-player.js.org/docs/discord-player/class/GuildQueue">GuildQueue</a></li>
+<li><code>oldFilters</code>: <a href="https://discord-player.js.org/docs/discord-player/type/PCMFilters">PCMFilters[]</a></li>
+<li><code>newFilters</code>: <a href="https://discord-player.js.org/docs/discord-player/type/PCMFilters">PCMFilters[]</a></li>
+</ul>
+</li>
+<li><a href="https://github.com/tryforge/ForgeMusic/blob/main/src%2Fevents%2FemptyChannel.ts">EmptyChannel</a>
+<ul>
+<li><code>queue</code>: <a href="https://discord-player.js.org/docs/discord-player/class/GuildQueue">GuildQueue</a></li>
+</ul>
+</li>
+<li><a href="https://github.com/tryforge/ForgeMusic/blob/main/src%2Fevents%2FemptyQueue.ts">EmptyQueue</a>
+<ul>
+<li><code>queue</code>: <a href="https://discord-player.js.org/docs/discord-player/class/GuildQueue">GuildQueue</a></li>
+</ul>
+</li>
+<li><a href="https://github.com/tryforge/ForgeMusic/blob/main/src%2Fevents%2FequalizerUpdate.ts">EqualizerUpdate</a>
+<ul>
+<li><code>queue</code>: <a href="https://discord-player.js.org/docs/discord-player/class/GuildQueue">GuildQueue</a></li>
+<li><code>oldFilters</code>: <a href="https://discord-player.js.org/docs/%40discord-player%2Fequalizer/type/EqualizerBand">EqualizerBand[]</a></li>
+<li><code>newFilters</code>: <a href="https://discord-player.js.org/docs/%40discord-player%2Fequalizer/type/EqualizerBand">EqualizerBand[]</a></li>
+</ul>
+</li>
+<li><a href="https://github.com/tryforge/ForgeMusic/blob/main/src%2Fevents%2Ferror.ts">Error</a>
+<ul>
+<li><code>queue</code>: <a href="https://discord-player.js.org/docs/discord-player/class/GuildQueue">GuildQueue</a></li>
+<li><code>error</code>: Error</li>
+</ul>
+</li>
+<li><a href="https://github.com/tryforge/ForgeMusic/blob/main/src%2Fevents%2FplayerError.ts">PlayerError</a>
+<ul>
+<li><code>queue</code>: <a href="https://discord-player.js.org/docs/discord-player/class/GuildQueue">GuildQueue</a></li>
+<li><code>error</code>: Error</li>
+<li><code>track</code>: <a href="https://discord-player.js.org/docs/discord-player/class/Track">Track</a></li>
+</ul>
+</li>
+<li><a href="https://github.com/tryforge/ForgeMusic/blob/main/src%2Fevents%2FplayerFinish.ts">PlayerFinish</a>
+<ul>
+<li><code>queue</code>: <a href="https://discord-player.js.org/docs/discord-player/class/GuildQueue">GuildQueue</a></li>
+<li><code>track</code>: <a href="https://discord-player.js.org/docs/discord-player/class/Track">Track</a></li>
+</ul>
+</li>
+<li><a href="https://github.com/tryforge/ForgeMusic/blob/main/src%2Fevents%2FplayerPause.ts">PlayerPause</a>
+<ul>
+<li><code>queue</code>: <a href="https://discord-player.js.org/docs/discord-player/class/GuildQueue">GuildQueue</a></li>
+</ul>
+</li>
+<li><a href="https://github.com/tryforge/ForgeMusic/blob/main/src%2Fevents%2FplayerResume.ts">PlayerResume</a>
+<ul>
+<li><code>queue</code>: <a href="https://discord-player.js.org/docs/discord-player/class/GuildQueue">GuildQueue</a></li>
+</ul>
+</li>
+<li><a href="https://github.com/tryforge/ForgeMusic/blob/main/src%2Fevents%2FplayerSkip.ts">PlayerSkip</a>
+<ul>
+<li><code>queue</code>: <a href="https://discord-player.js.org/docs/discord-player/class/GuildQueue">GuildQueue</a></li>
+<li><code>track</code>: <a href="https://discord-player.js.org/docs/discord-player/class/Track">Track</a>
+<ul>
+<li><code>reason</code>: <a href="">TrackSkipReason</a></li>
+<li><code>description</code>: string</li>
+</ul>
+</li>
+</ul>
+</li>
+<li><a href="https://github.com/tryforge/ForgeMusic/blob/main/src%2Fevents%2FplayerStart.ts">PlayerStart</a>
+<ul>
+<li><code>queue</code>: <a href="https://discord-player.js.org/docs/discord-player/class/GuildQueue">GuildQueue</a></li>
+<li><code>track</code>: <a href="https://discord-player.js.org/docs/discord-player/class/Track">Track</a></li>
+</ul>
+</li>
+<li><a href="https://github.com/tryforge/ForgeMusic/blob/main/src%2Fevents%2FplayerTrigger.ts">PlayerTrigger</a>
+<ul>
+<li><code>queue</code>: <a href="https://discord-player.js.org/docs/discord-player/class/GuildQueue">GuildQueue</a></li>
+<li><code>track</code>: <a href="https://discord-player.js.org/docs/discord-player/class/Track">Track</a>
+<ul>
+<li><code>reason</code>: <a href="https://discord-player.js.org/docs/discord-player/type/PlayerTriggeredReason">PlayerTriggeredReason</a></li>
+</ul>
+</li>
+</ul>
+</li>
+<li><a href="https://github.com/tryforge/ForgeMusic/blob/main/src%2Fevents%2FqueueCreate.ts">QueueCreate</a>
+<ul>
+<li><code>queue</code>: <a href="https://discord-player.js.org/docs/discord-player/class/GuildQueue">GuildQueue</a></li>
+</ul>
+</li>
+<li><a href="https://github.com/tryforge/ForgeMusic/blob/main/src%2Fevents%2FqueueDelete.ts">QueueDelete</a>
+<ul>
+<li><code>queue</code>: <a href="https://discord-player.js.org/docs/discord-player/class/GuildQueue">GuildQueue</a></li>
+</ul>
+</li>
+<li><a href="https://github.com/tryforge/ForgeMusic/blob/main/src%2Fevents%2FvolumeChange.ts">VolumeChange</a>
+<ul>
+<li><code>queue</code>: <a href="https://discord-player.js.org/docs/discord-player/class/GuildQueue">GuildQueue</a></li>
+<li><code>oldVolume</code>: number</li>
+<li><code>newVolume</code>: number</li>
+</ul>
+</li>
+</ul>
+<h5 id="example" class="tsd-anchor-link">Example<a href="#example" aria-label="Permalink" class="tsd-anchor-icon"><svg viewBox="0 0 24 24" aria-hidden="true"><use href="assets/icons.svg#icon-anchor"></use></svg></a></h5>
+<pre><code class="js"><span class="hl-1">{</span><br/><span class="hl-1">    </span><span class="hl-7">name</span><span class="hl-1">: </span><span class="hl-2">&quot;myCommand&quot;</span><span class="hl-1">,</span><br/><span class="hl-1">    </span><span class="hl-7">type</span><span class="hl-1">: </span><span class="hl-5">GuildQueueEvent</span><span class="hl-1">.</span><span class="hl-5">PlayerStart</span><span class="hl-1">,</span><br/><span class="hl-1">    </span><span class="hl-7">code</span><span class="hl-1">: </span><span class="hl-2">&quot;$!sendMessage[$env[queue;metadata;text;id];A track started playing.]&quot;</span><br/><span class="hl-1">}</span>
+</code><button type="button">Copy</button></pre>
+
+<h2 id="advices" class="tsd-anchor-link">Advices<a href="#advices" aria-label="Permalink" class="tsd-anchor-icon"><svg viewBox="0 0 24 24" aria-hidden="true"><use href="assets/icons.svg#icon-anchor"></use></svg></a></h2>
+<ul>
+<li>You must add the following events to the extension in order to work properly.
+<ul>
+<li>GuildQueueEvent.Error</li>
+<li>GuildQueueEvent.PlayerError</li>
+</ul>
+</li>
+</ul>
+<h2 id="contributors" class="tsd-anchor-link">Contributors<a href="#contributors" aria-label="Permalink" class="tsd-anchor-icon"><svg viewBox="0 0 24 24" aria-hidden="true"><use href="assets/icons.svg#icon-anchor"></use></svg></a></h2>
+<p>Many thanks for the contributors for making this extension the best choice out there.
+<a href="https://github.com/tryforge/ForgeMusic"><img src="https://contrib.rocks/image?repo=tryforge/ForgeMusic" alt="tryforge/ForgeMusic"></a></p>
+</div></div>
+<div class="col-sidebar">
+<div class="page-menu">
+<div class="tsd-navigation settings">
+<details class="tsd-accordion"><summary class="tsd-accordion-summary"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" aria-hidden="true"><use href="assets/icons.svg#icon-chevronDown"></use></svg>
+<h3>Settings</h3></summary>
+<div class="tsd-accordion-details">
+<div class="tsd-filter-visibility"><span class="settings-label">Member Visibility</span>
+<ul id="tsd-filter-options">
+<li class="tsd-filter-item"><label class="tsd-filter-input"><input type="checkbox" id="tsd-filter-protected" name="protected"/><svg width="32" height="32" viewBox="0 0 32 32" aria-hidden="true"><rect class="tsd-checkbox-background" width="30" height="30" x="1" y="1" rx="6" fill="none"></rect><path class="tsd-checkbox-checkmark" d="M8.35422 16.8214L13.2143 21.75L24.6458 10.25" stroke="none" stroke-width="3.5" stroke-linejoin="round" fill="none"></path></svg><span>Protected</span></label></li>
+<li class="tsd-filter-item"><label class="tsd-filter-input"><input type="checkbox" id="tsd-filter-inherited" name="inherited" checked/><svg width="32" height="32" viewBox="0 0 32 32" aria-hidden="true"><rect class="tsd-checkbox-background" width="30" height="30" x="1" y="1" rx="6" fill="none"></rect><path class="tsd-checkbox-checkmark" d="M8.35422 16.8214L13.2143 21.75L24.6458 10.25" stroke="none" stroke-width="3.5" stroke-linejoin="round" fill="none"></path></svg><span>Inherited</span></label></li>
+<li class="tsd-filter-item"><label class="tsd-filter-input"><input type="checkbox" id="tsd-filter-external" name="external"/><svg width="32" height="32" viewBox="0 0 32 32" aria-hidden="true"><rect class="tsd-checkbox-background" width="30" height="30" x="1" y="1" rx="6" fill="none"></rect><path class="tsd-checkbox-checkmark" d="M8.35422 16.8214L13.2143 21.75L24.6458 10.25" stroke="none" stroke-width="3.5" stroke-linejoin="round" fill="none"></path></svg><span>External</span></label></li></ul></div>
+<div class="tsd-theme-toggle"><label class="settings-label" for="tsd-theme">Theme</label><select id="tsd-theme"><option value="os">OS</option><option value="light">Light</option><option value="dark">Dark</option></select></div></div></details></div>
+<details open class="tsd-accordion tsd-page-navigation"><summary class="tsd-accordion-summary"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" aria-hidden="true"><use href="assets/icons.svg#icon-chevronDown"></use></svg>
+<h3>On This Page</h3></summary>
+<div class="tsd-accordion-details"><a href="#forgemusic"><span>Forge<wbr/>Music</span></a>
+<ul>
+<li><a href="#features"><span>Features</span></a></li>
+<li><a href="#contents"><span>Contents</span></a></li>
+<li><a href="#installation"><span>Installation</span></a></li>
+<li><a href="#setup"><span>Setup</span></a></li>
+<li>
+<ul>
+<li><a href="#listening-events"><span>Listening <wbr/>Events</span></a></li>
+<li>
+<ul>
+<li><a href="#disallowed-events"><span>Disallowed <wbr/>Events</span></a></li></ul></li>
+<li><a href="#commands"><span>Commands</span></a></li>
+<li>
+<ul>
+<li><a href="#event-data-types-and-interfaces"><span>Event <wbr/>Data: <wbr/>Types and <wbr/>Interfaces</span></a></li>
+<li>
+<ul>
+<li><a href="#example"><span>Example</span></a></li></ul></li></ul></li></ul></li>
+<li><a href="#advices"><span>Advices</span></a></li>
+<li><a href="#contributors"><span>Contributors</span></a></li></ul></div></details></div>
+<div class="site-menu">
+<nav class="tsd-navigation"><a href="modules.html">@tryforge/forge.music</a>
+<ul class="tsd-small-nested-navigation" id="tsd-nav-container">
+<li>Loading...</li></ul></nav></div></div></div><footer>
+<p class="tsd-generator">Generated using <a href="https://typedoc.org/" target="_blank">TypeDoc</a></p></footer>
+<div class="overlay"></div></body></html>

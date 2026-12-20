@@ -1,0 +1,182 @@
+/*
+* SPDX-License-Identifier: LGPL-3.0-or-later
+* Copyright © 2026 BotForge
+*/
+
+import { EventManager, ForgeClient, ForgeExtension, Logger } from "@tryforge/forgescript"
+import type { GuildResolvable, GuildTextBasedChannel } from "discord.js"
+import {
+    GuildQueueEvent,
+    Player,
+    type BaseExtractor,
+    type GuildNodeCreateOptions,
+    type GuildQueue,
+    type PlayerInitOptions,
+    type Track
+} from "discord-player"
+import type { ExtendedStates } from "../structures"
+import type { QueueMetadata } from "../handlers"
+import { MusicCommandManager, HandlerName } from "../managers"
+import { description, version } from "../../package.json"
+import { join } from "node:path"
+
+/**
+ * An extractor class, optionally followed by its options.
+ * @example
+ * ```ts
+ * extractors: [SpotifyExtractor, [YoutubeiExtractor, { streamOptions: {} }]]
+ * ```
+ */
+export type ExtractorEntry =
+    typeof BaseExtractor<any> | readonly [extractor: typeof BaseExtractor<any>, options?: object]
+
+export interface IForgeMusicOptions {
+    /**
+     * Events your commands can listen to, or `"all"` for every supported one.
+     * `Error` and `PlayerError` are always listened to, so you never need to add them.
+     */
+    events?: GuildQueueEvent[] | "all"
+    /**
+     * Extractors (audio providers) to register when the extension starts.
+     * @example [...DefaultExtractors, YoutubeiExtractor]
+     */
+    extractors?: ExtractorEntry[]
+    /**
+     * Options applied to every queue created by `$playTrack` and `$searchTrack`.
+     */
+    queueOptions?: Omit<GuildNodeCreateOptions<QueueMetadata>, "metadata">
+    /**
+     * Options passed straight to the discord-player `Player`.
+     */
+    playerOptions?: PlayerInitOptions
+}
+
+/**
+ * Events that can't be used with this extension.
+ */
+export const UNSUPPORTED_EVENTS: readonly GuildQueueEvent[] = [
+    GuildQueueEvent.VoiceStateUpdate,
+    GuildQueueEvent.WillAutoPlay,
+    GuildQueueEvent.WillPlayTrack,
+]
+
+/**
+ * Every event supported by this extension.
+ */
+export const AllEvents: GuildQueueEvent[] = Object.values(GuildQueueEvent).filter(
+    (event) => !UNSUPPORTED_EVENTS.includes(event)
+)
+
+/**
+ * Events that must always be listened to, otherwise discord-player throws.
+ */
+const REQUIRED_EVENTS = [GuildQueueEvent.Error, GuildQueueEvent.PlayerError]
+
+/**
+ * The entrypoint of the music system.
+ * @example
+ * ```ts
+ * const music = new ForgeMusic({
+ *     events: [GuildQueueEvent.PlayerStart],
+ *     extractors: [...DefaultExtractors],
+ * })
+ * ```
+ */
+export class ForgeMusic extends ForgeExtension {
+    public name = "forge.music"
+    public description = description
+    public version = version
+
+    /**
+     * The discord-player instance used by the extension.
+     */
+    public player!: Player
+    /**
+     * Stores the commands that run on music events.
+     */
+    public commands!: MusicCommandManager
+    /**
+     * Resolves once the extractors given in the options are registered.
+     */
+    public ready: Promise<void> = Promise.resolve()
+    /**
+     * The events this extension listens to.
+     */
+    public readonly events: GuildQueueEvent[]
+
+    public constructor(private readonly options: IForgeMusicOptions = {}) {
+        super()
+
+        const requested = options.events === "all" ? AllEvents : (options.events ?? [])
+        const invalid = requested.filter((event) => UNSUPPORTED_EVENTS.includes(event))
+
+        if (invalid.length) {
+            throw new Error(`ForgeMusic does not support following events: ${invalid.join(", ")}`)
+        }
+
+        this.events = [...new Set([...REQUIRED_EVENTS, ...requested])]
+    }
+
+    public init(client: ForgeClient) {
+        client.music = this
+
+        if (!client.options.intents.has("GuildVoiceStates")) {
+            Logger.warn(`ForgeMusic requires the "GuildVoiceStates" intent to work.`)
+        }
+
+        this.player = new Player(client, this.options.playerOptions)
+        this.commands = new MusicCommandManager(client)
+
+        this.load(this.nativesLocation)
+
+        EventManager.load(HandlerName, this.eventsLocation)
+        client.events.load(HandlerName, this.events)
+
+        if (this.options.extractors?.length) {
+            this.ready = this.addExtractors(...this.options.extractors)
+                .then(() => Logger.info("Extractors loaded successfully!"))
+                .catch((error) => Logger.error(`Unable to load following extractors: ${error}`))
+        }
+    }
+
+    public getQueue(guild?: GuildResolvable | null) {
+        return guild ? (this.player.nodes.get<QueueMetadata>(guild) ?? null) : null
+    }
+
+    /**
+     * Registers extractors (audio providers) in the player.
+     */
+    public async addExtractors(...entries: ExtractorEntry[]) {
+        for (const entry of entries) {
+            const [extractor, options] = typeof entry === "function" ? [entry, undefined] : entry
+            await this.player.extractors.register(extractor, options ?? {})
+        }
+    }
+
+    /**
+     * Returns the options used when creating a queue for a text channel.
+     */
+    public createQueueOptions(channel: GuildTextBasedChannel): GuildNodeCreateOptions<QueueMetadata> {
+        return { ...this.options.queueOptions, metadata: { text: channel } }
+    }
+
+    private get eventsLocation() {
+        return join(__dirname, "events")
+    }
+
+    private get nativesLocation() {
+        return join(__dirname, "natives")
+    }
+}
+
+declare module "@tryforge/forgescript" {
+    interface Context {
+        noop: (...args: any[]) => void
+        extendedStates?: ExtendedStates
+        queue: GuildQueue | null
+        track: Track | null
+    }
+    interface ForgeClient {
+        music: ForgeMusic
+    }
+}

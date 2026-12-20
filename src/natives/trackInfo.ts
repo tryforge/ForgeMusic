@@ -1,24 +1,43 @@
-import { Arg, ArgType, NativeFunction } from '@tryforge/forgescript'
-import { useQueue } from 'discord-player'
+/*
+* SPDX-License-Identifier: LGPL-3.0-or-later
+* Copyright © 2026 BotForge
+*/
+
+import { ArgType, NativeFunction } from "@tryforge/forgescript"
+
+const KEY = "__forgeMusicTrack"
 
 export default new NativeFunction({
-    name: '$trackInfo',
-    version: '1.0.0',
-    description: 'Returns information of the current track.',
+    name: "$trackInfo",
+    version: "1.0.0",
+    description: "Returns information about the current track",
     brackets: true,
     unwrap: true,
-    args: [Arg.restString('Properties', 'The track properties to be accesed.')],
+    args: [
+        {
+            name: "guild ID",
+            description: "The guild to pull queue from",
+            required: true,
+            rest: false,
+            type: ArgType.Guild,
+        },
+        {
+            name: "properties",
+            description: "The track properties to be accessed",
+            required: true,
+            rest: true,
+            type: ArgType.Enum,
+        },
+    ],
     output: ArgType.String,
-    execute(ctx, [properties]) {
-        const queue = useQueue(ctx.guild.id)
-        if (!queue) return this.customError('No queue found.')
+    execute(ctx, [guild, properties]) {
+        const queue = ctx.client.music.getQueue(guild)
+        if (!queue?.currentTrack) return this.success()
 
-        const track = queue.currentTrack
+        ctx.setEnvironmentKey(KEY, queue.currentTrack)
+        const value = ctx.getEnvironmentKey(KEY, ...properties)
+        ctx.deleteEnvironmentKey(KEY)
 
-        ctx.setEnvironmentKey('myTrack', track)
-        const got = ctx.getEnvironmentKey(...['myTrack', ...properties])
-        ctx.deleteEnvironmentKey('myTrack')
-
-        return this.success(got)
+        return this.success(value)
     },
 })

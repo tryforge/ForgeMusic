@@ -1,25 +1,33 @@
 "use strict";
+/*
+* SPDX-License-Identifier: LGPL-3.0-or-later
+* Copyright © 2026 BotForge
+*/
 Object.defineProperty(exports, "__esModule", { value: true });
-const MusicEventHandler_1 = require("../classes/handlers/MusicEventHandler");
 const forgescript_1 = require("@tryforge/forgescript");
-const ForgeMusic_1 = require("../classes/structures/ForgeMusic");
-const discord_player_1 = require("discord-player");
+const MusicEventHandler_1 = require("../handlers/MusicEventHandler");
+const Context_1 = require("../structures/Context");
 exports.default = new MusicEventHandler_1.MusicEventHandler({
-    name: discord_player_1.GuildQueueEvent.PlayerSkip,
-    description: 'Executed when the audio player skips current track.',
+    name: "playerSkip",
+    version: "1.0.0",
+    description: "Emitted when the audio player skips the current track",
     async listener(queue, track, reason, description) {
-        const commands = this.getExtension(ForgeMusic_1.ForgeMusic).commands.get(discord_player_1.GuildQueueEvent.PlayerSkip);
-        if (!commands)
-            return;
+        const commands = this.music.commands.get("playerSkip");
         for (const command of commands) {
-            const context = new forgescript_1.Context({
-                obj: queue.metadata.text,
+            const ctx = new Context_1.Context({
+                obj: {
+                    channel: queue.metadata.text,
+                    guild: queue.guild,
+                    queue,
+                    track
+                },
                 client: this,
                 command,
-                environment: { queue, track, reason, description },
+                environment: { reason, description },
                 data: command.compiled.code,
             });
-            await this.getExtension(ForgeMusic_1.ForgeMusic).player.context.provide(context, () => forgescript_1.Interpreter.run(context));
+            forgescript_1.Interpreter.run(ctx);
         }
     },
 });
+//# sourceMappingURL=playerSkip.js.map

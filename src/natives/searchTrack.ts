@@ -1,110 +1,95 @@
-import { SearchQueryType, useQueue, QueryType } from 'discord-player'
-import { Arg, ArgType, NativeFunction } from '@tryforge/forgescript'
-import { PLACEHOLDER_PATTERN } from '@utils/constants'
-import { createContext, runInContext } from 'node:vm'
-import { ForgeMusic } from '@structures/ForgeMusic'
+/*
+* SPDX-License-Identifier: LGPL-3.0-or-later
+* Copyright © 2026 BotForge
+*/
+
+import type { GuildTextBasedChannel } from "discord.js"
+import { ArgType, NativeFunction } from "@tryforge/forgescript"
+import { QueryType, type SearchQueryType } from "discord-player"
+import { formatTracks } from "../utils/format"
 
 export default new NativeFunction({
-    name: '$searchTrack',
-    version: '1.0.0',
-    description: 'Search for a track using the given query.',
+    name: "$searchTrack",
+    version: "1.0.0",
+    description: "Searches for tracks using the given query",
     brackets: true,
     unwrap: true,
     args: [
-        Arg.requiredString('Query', 'The query to search for.'),
-        Arg.requiredString(
-            'Text Result',
-            'The formatted text result to return.'
-        ),
-        Arg.optionalString('Separator', 'The result separator.'),
-        Arg.optionalString(
-            'Engine',
-            'The query search engine, can be extractor name to target an specific one. (custom)'
-        ),
-        Arg.optionalEnum(
-            QueryType,
-            'Fallback Engine',
-            'Fallback search engine to use.'
-        ),
-        Arg.optionalNumber('Limit', 'The maximum number of results to return.'),
-        Arg.optionalBoolean(
-            'Add To Player',
-            'Whether add the results to the music player.'
-        ),
         {
-            name: 'Block Extractors',
-            description: 'List of extractors to block.',
+            name: "query",
+            description: "The track name or URL to be searched",
+            required: true,
+            rest: false,
+            type: ArgType.String,
+        },
+        {
+            name: "text",
+            description: "The template of each result. Supports {position} and {track.*} placeholders",
+            required: true,
+            rest: false,
+            type: ArgType.String,
+        },
+        {
+            name: "separator",
+            description: "The separator to use for each result",
+            rest: false,
+            type: ArgType.String,
+            default: ", ",
+        },
+        {
+            name: "engine",
+            description: "The search engine. Can be an extractor identifier (e.g. ext:name)",
+            rest: false,
+            type: ArgType.String,
+        },
+        {
+            name: "fallback",
+            description: "The fallback search engine to use",
+            rest: false,
+            type: ArgType.Enum,
+            enum: QueryType,
+        },
+        {
+            name: "limit",
+            description: "The maximum number of results to return",
+            rest: false,
+            type: ArgType.Number,
+        },
+        {
+            name: "add to player",
+            description: "Whether to add the results to the queue",
+            rest: false,
+            type: ArgType.Boolean,
+        },
+        {
+            name: "blocked extractors",
+            description: "The list of extractors to block",
             type: ArgType.String,
             required: false,
             rest: true,
         },
     ],
-    async execute(
-        ctx,
-        [
-            query,
-            text,
-            separator,
-            engine,
-            fallbackEngine,
-            limit,
-            addToPlayer,
-            blockedExtractors,
-        ]
-    ) {
-        const searchOptions = {
-            searchEngine:
-                <SearchQueryType | `ext:${string}`>engine || undefined,
-            fallbackSearchEngine: fallbackEngine || undefined,
-            blockExtractors: blockedExtractors || undefined,
-            requestedBy: ctx.user,
-        }
-        const searchResult = await ctx.client
-            .getExtension(ForgeMusic)
-            .player.search(query, searchOptions)
-
-        const connectOptions = ctx.getExtension(ForgeMusic).connectOptions ?? {}
-        const connectionOptionsUnion = {
-            metadata: { text: ctx.channel },
-            ...connectOptions,
-        }
-
-        let tracks = searchResult.tracks
-        if (limit && tracks.length > limit) tracks = tracks.slice(0, limit)
-
-        const formattedTracks = tracks
-            .map((_, i) => text.replace(/\{position\}/g, String(i + 1)))
-            .map((trackText, i) => {
-                const track = tracks[i]
-                const matches = trackText.match(PLACEHOLDER_PATTERN) ?? []
-                const context = createContext({ track })
-
-                for (const match of matches) {
-                    const placeholderValue = match.slice(1, -1)
-                    const result = runInContext(placeholderValue, context)
-
-                    trackText = trackText.replace(
-                        new RegExp(match, 'g'),
-                        result
-                    )
-                }
-
-                return trackText
+    async execute(ctx, [query, text, sep, engine, fallbackEngine, limit, addToPlayer, blocked]) {
+        const music = ctx.client.music
+        const result = await music.player
+            .search(query, {
+                searchEngine: (engine || undefined) as SearchQueryType | `ext:${string}` | undefined,
+                fallbackSearchEngine: fallbackEngine || undefined,
+                blockExtractors: blocked.length ? blocked : undefined,
+                requestedBy: ctx.user ?? undefined,
             })
+            .catch(ctx.noop)
 
-        let queue = useQueue(ctx.guild.id)
-        if (addToPlayer && queue) queue.addTrack(tracks)
-        else if (addToPlayer && !queue) {
-            queue = await ctx.client
-                .getExtension(ForgeMusic)
-                .player.queues.create(ctx.guild.id, connectionOptionsUnion)
+        const tracks = limit ? result?.tracks.slice(0, limit) : result?.tracks
+        if (!tracks?.length) return this.success()
+
+        if (addToPlayer && ctx.guild) {
+            const queue =
+                ctx.client.music.getQueue(ctx.guild) ??
+                music.player.nodes.create(ctx.guild.id, music.createQueueOptions(ctx.channel as GuildTextBasedChannel))
             queue.addTrack(tracks)
         }
 
-        return this.success(
-            searchResult.tracks.length > 0
-                ? formattedTracks.join(separator ?? ',')
-                : ''
-        )
+        return this.success(formatTracks(tracks, text, sep ?? ", "))
     },
 })

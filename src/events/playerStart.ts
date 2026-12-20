@@ -1,30 +1,33 @@
-import { MusicEventHandler } from '@handlers/MusicEventHandler'
-import { Context, Interpreter } from '@tryforge/forgescript'
-import { ForgeMusic } from '@structures/ForgeMusic'
-import { GuildQueueEvent } from 'discord-player'
+/*
+* SPDX-License-Identifier: LGPL-3.0-or-later
+* Copyright © 2026 BotForge
+*/
+
+import { Interpreter } from "@tryforge/forgescript"
+import { MusicEventHandler } from "../handlers/MusicEventHandler"
+import { Context } from "../structures/Context"
 
 export default new MusicEventHandler({
-    name: GuildQueueEvent.PlayerStart,
-    description: 'Executed when the audio player starts streaming audio track.',
+    name: "playerStart",
+    version: "1.0.0",
+    description: "Emitted when the audio player starts streaming an audio track",
     async listener(queue, track) {
-        const commands = this.getExtension(ForgeMusic).commands.get(
-            GuildQueueEvent.PlayerStart
-        )
-        if (!commands) return
+        const commands = this.music.commands.get("playerStart")
 
         for (const command of commands) {
-            const context = new Context({
-                obj: queue.metadata.text,
+            const ctx = new Context({
+                obj: {
+                    channel: queue.metadata.text,
+                    guild: queue.guild,
+                    queue,
+                    track
+                },
                 client: this,
                 command,
-                environment: { queue, track },
                 data: command.compiled.code,
             })
 
-            await this.getExtension(ForgeMusic).player.context.provide(
-                context,
-                () => Interpreter.run(context)
-            )
+            Interpreter.run(ctx)
         }
     },
 })

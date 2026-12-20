@@ -1,19 +1,35 @@
 "use strict";
+/*
+* SPDX-License-Identifier: LGPL-3.0-or-later
+* Copyright © 2026 BotForge
+*/
 Object.defineProperty(exports, "__esModule", { value: true });
 const forgescript_1 = require("@tryforge/forgescript");
-const discord_player_1 = require("discord-player");
 exports.default = new forgescript_1.NativeFunction({
-    name: '$setVolume',
-    version: '1.0.0',
-    description: 'Set the volume of the music player.',
+    name: "$setVolume",
+    version: "1.0.0",
+    description: "Sets the volume of current queue, returns bool",
     brackets: true,
     unwrap: true,
-    args: [forgescript_1.Arg.requiredNumber('Amount', 'The volume amount to be applied.')],
-    execute(ctx, [amount]) {
-        const queue = (0, discord_player_1.useQueue)(ctx.guild.id);
-        if (!queue)
-            return this.customError('No queue found.');
-        queue.node.setVolume(amount);
-        return this.success();
+    args: [
+        {
+            name: "guild ID",
+            description: "The guild to pull queue from",
+            required: true,
+            rest: false,
+            type: forgescript_1.ArgType.Guild,
+        },
+        {
+            name: "volume",
+            description: "The volume to set",
+            required: true,
+            rest: false,
+            type: forgescript_1.ArgType.Number,
+        },
+    ],
+    output: forgescript_1.ArgType.Boolean,
+    execute(ctx, [guild, volume]) {
+        return this.success(!!ctx.client.music.getQueue(guild)?.node.setVolume(volume));
     },
 });
+//# sourceMappingURL=setVolume.js.map

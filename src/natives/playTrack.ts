@@ -1,74 +1,71 @@
-import { QueryType, SearchQueryType, useMainPlayer } from 'discord-player'
-import { Arg, ArgType, NativeFunction } from '@tryforge/forgescript'
-import { BaseChannel, VoiceBasedChannel } from 'discord.js'
-import { ForgeMusic } from '@structures/ForgeMusic'
+/*
+* SPDX-License-Identifier: LGPL-3.0-or-later
+* Copyright © 2026 BotForge
+*/
+
+import type { BaseChannel, GuildTextBasedChannel, VoiceBasedChannel } from "discord.js"
+import { ArgType, NativeFunction } from "@tryforge/forgescript"
+import { QueryType, type SearchQueryType } from "discord-player"
 
 export default new NativeFunction({
-    name: '$playTrack',
-    version: '1.0.0',
-    description: 'Play a track by query.',
+    name: "$playTrack",
+    version: "1.0.0",
+    description: "Plays a track by query, returns bool",
     brackets: true,
     unwrap: true,
     args: [
         {
-            name: 'Channel ID',
-            description: 'Voice channel ID to play the track on.',
-            type: ArgType.Channel,
+            name: "channel ID",
+            description: "The voice channel to play the track on",
             required: true,
             rest: false,
-            check: (c: BaseChannel) => c.isVoiceBased(),
+            type: ArgType.Channel,
+            check: (i: BaseChannel) => i.isVoiceBased(),
         },
-        Arg.requiredString('Query', 'Track name to be searched.'),
-        Arg.optionalString(
-            'Engine',
-            'The query search engine, can be extractor name to target an specific one. (custom)'
-        ),
-        Arg.optionalEnum(
-            QueryType,
-            'Fallback Engine',
-            'Fallback search engine to use.'
-        ),
         {
-            name: 'Block Extractors',
-            description: 'List of extractors to block.',
+            name: "query",
+            description: "The track name or URL to be searched",
+            required: true,
+            rest: false,
+            type: ArgType.String,
+        },
+        {
+            name: "engine",
+            description: "The search engine. Can be an extractor identifier (e.g. ext:name)",
+            rest: false,
+            type: ArgType.String,
+        },
+        {
+            name: "fallback",
+            description: "The fallback search engine to use",
+            rest: false,
+            type: ArgType.Enum,
+            enum: QueryType,
+        },
+        {
+            name: "blocked extractors",
+            description: "The list of extractors to block",
             type: ArgType.String,
             required: false,
             rest: true,
         },
     ],
-    async execute(
-        ctx,
-        [
-            voiceChannel,
-            query,
-            searchEngine,
-            fallbackSearchEngine,
-            blockExtractors,
-        ]
-    ) {
-        const player = useMainPlayer()
-        const connectOptions = ctx.getExtension(ForgeMusic).connectOptions ?? {}
-        const connectionOptionsUnion = {
-            metadata: { text: ctx.channel },
-            ...connectOptions,
+    output: ArgType.Boolean,
+    async execute(ctx, [voice, query, engine, fallbackEngine, blocked]) {
+        const music = ctx.client.music
+
+        try {
+            await music.player.play(voice as VoiceBasedChannel, query, {
+                nodeOptions: music.createQueueOptions(ctx.channel as GuildTextBasedChannel),
+                searchEngine: (engine || undefined) as SearchQueryType | `ext:${string}` | undefined,
+                fallbackSearchEngine: fallbackEngine || undefined,
+                blockExtractors: blocked.length ? blocked : undefined,
+                requestedBy: ctx.user ?? undefined,
+            })
+            return this.success(true)
+        } catch (error) {
+            ctx.noop(error)
+            return this.success(false)
         }
-
-        let executed = true
-        const result = await player
-            .play(<VoiceBasedChannel>voiceChannel, query, {
-                nodeOptions: connectionOptionsUnion,
-                searchEngine:
-                    <SearchQueryType | `ext:${string}`>searchEngine ||
-                    undefined,
-                fallbackSearchEngine: fallbackSearchEngine || undefined,
-                blockExtractors: blockExtractors || undefined,
-                requestedBy: ctx.user,
-            })
-            .catch((e) => {
-                executed = false
-                return e
-            })
-
-        return executed ? this.success() : this.error(result)
     },
 })

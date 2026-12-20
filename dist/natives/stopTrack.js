@@ -1,17 +1,28 @@
 "use strict";
+/*
+* SPDX-License-Identifier: LGPL-3.0-or-later
+* Copyright © 2026 BotForge
+*/
 Object.defineProperty(exports, "__esModule", { value: true });
 const forgescript_1 = require("@tryforge/forgescript");
-const discord_player_1 = require("discord-player");
 exports.default = new forgescript_1.NativeFunction({
-    name: '$stopTrack',
-    version: '1.0.0',
-    description: 'Forces to stop the current track.',
-    unwrap: false,
+    name: "$stopTrack",
+    version: "1.0.0",
+    description: "Forces the current track to stop, returns bool",
+    brackets: false,
+    unwrap: true,
+    args: [
+        {
+            name: "guild ID",
+            description: "The guild to pull queue from",
+            required: true,
+            rest: false,
+            type: forgescript_1.ArgType.Guild,
+        },
+    ],
     output: forgescript_1.ArgType.Boolean,
-    execute(ctx) {
-        const queue = (0, discord_player_1.useQueue)(ctx.guild.id);
-        if (!queue)
-            return this.customError('No queue found.');
-        return this.success(queue.node.stop(true));
+    execute(ctx, [guild]) {
+        return this.success(!!ctx.client.music.getQueue(guild ?? ctx.guild)?.node.stop(true));
     },
 });
+//# sourceMappingURL=stopTrack.js.map

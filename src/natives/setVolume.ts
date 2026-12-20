@@ -1,19 +1,34 @@
-import { Arg, NativeFunction } from '@tryforge/forgescript'
-import { useQueue } from 'discord-player'
+/*
+* SPDX-License-Identifier: LGPL-3.0-or-later
+* Copyright © 2026 BotForge
+*/
+
+import { ArgType, NativeFunction } from "@tryforge/forgescript"
 
 export default new NativeFunction({
-    name: '$setVolume',
-    version: '1.0.0',
-    description: 'Set the volume of the music player.',
+    name: "$setVolume",
+    version: "1.0.0",
+    description: "Sets the volume of current queue, returns bool",
     brackets: true,
     unwrap: true,
-    args: [Arg.requiredNumber('Amount', 'The volume amount to be applied.')],
-    execute(ctx, [amount]) {
-        const queue = useQueue(ctx.guild.id)
-        if (!queue) return this.customError('No queue found.')
-
-        queue.node.setVolume(amount)
-
-        return this.success()
+    args: [
+        {
+            name: "guild ID",
+            description: "The guild to pull queue from",
+            required: true,
+            rest: false,
+            type: ArgType.Guild,
+        },
+        {
+            name: "volume",
+            description: "The volume to set",
+            required: true,
+            rest: false,
+            type: ArgType.Number,
+        },
+    ],
+    output: ArgType.Boolean,
+    execute(ctx, [guild, volume]) {
+        return this.success(!!ctx.client.music.getQueue(guild)?.node.setVolume(volume))
     },
 })

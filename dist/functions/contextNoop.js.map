@@ -1,0 +1,1 @@
+{"version":3,"file":"contextNoop.js","sourceRoot":"","sources":["../../src/functions/contextNoop.ts"],"names":[],"mappings":";AAAA;;;EAGE;;AAIF,4BAGC;AALD,uDAA4D;AAE5D,mBAAwC,GAAG,IAAW;IAClD,IAAI,IAAI,CAAC,wBAAwB,EAAE;QAAE,OAAM;IAC3C,oBAAM,CAAC,KAAK,CAAC,cAAc,EAAE,GAAG,IAAI,CAAC,CAAA;AACzC,CAAC"}

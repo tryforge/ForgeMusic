@@ -1,18 +1,34 @@
-import { Arg, ArgType, NativeFunction } from '@tryforge/forgescript'
-import { useQueue } from 'discord-player'
+/*
+* SPDX-License-Identifier: LGPL-3.0-or-later
+* Copyright © 2026 BotForge
+*/
+
+import { ArgType, NativeFunction } from "@tryforge/forgescript"
 
 export default new NativeFunction({
-    name: '$skipTo',
-    version: '1.0.0',
-    description: 'Skip the current track to the given position.',
+    name: "$skipTo",
+    version: "1.0.0",
+    description: "Skips the current track to given position, returns bool",
     brackets: true,
     unwrap: true,
-    args: [Arg.requiredNumber('Position', 'The track position to be played.')],
+    args: [
+        {
+            name: "guild ID",
+            description: "The guild to pull queue from",
+            required: true,
+            rest: false,
+            type: ArgType.Guild,
+        },
+        {
+            name: "position",
+            description: "The position of the track to play",
+            required: true,
+            rest: false,
+            type: ArgType.Number,
+        },
+    ],
     output: ArgType.Boolean,
-    execute(ctx, [position]) {
-        const queue = useQueue(ctx.guild.id)
-        if (!queue) return this.customError('No queue found.')
-
-        return this.success(queue.node.skipTo(position))
+    execute(ctx, [guild, position]) {
+        return this.success(!!ctx.client.music.getQueue(guild)?.node.skipTo(position))
     },
 })

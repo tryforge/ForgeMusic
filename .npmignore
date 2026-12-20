@@ -1,14 +1,19 @@
-# Folders
-__dump__/
-__test__/
+*/__tests__/
+*/@build/
 docs/
-metadata/
-node_modules/
 src/
-
-# Files
-.gitignore
+metadata/
+.vscode/
+.github/
+.private/
+CONTRIBUTING.md
+EXTENSIONS.md
+.env
+typedoc.json
 tsconfig.json
-pnpm-lock.yaml
-package-lock.json
-dist/docgen.js
+tsconfig.build.json
+eslint.config.js
+.eslintrc.json
+.prettierrc
+.prettierignore
+crowdin.yml

@@ -1,13 +1,27 @@
-import { ArgType, NativeFunction } from '@tryforge/forgescript'
-import { useQueue } from 'discord-player'
+/*
+* SPDX-License-Identifier: LGPL-3.0-or-later
+* Copyright © 2026 BotForge
+*/
+
+import { ArgType, NativeFunction } from "@tryforge/forgescript"
 
 export default new NativeFunction({
-    name: '$unshuffleQueue',
-    version: '1.0.0',
-    description: 'Disable shuffle mode for the queue.',
-    unwrap: false,
+    name: "$unshuffleQueue",
+    version: "1.0.0",
+    description: "Disables the shuffle mode of the queue, returns bool",
+    brackets: false,
+    unwrap: true,
+    args: [
+        {
+            name: "guild ID",
+            description: "The guild to pull queue from",
+            required: true,
+            rest: false,
+            type: ArgType.Guild,
+        },
+    ],
     output: ArgType.Boolean,
-    execute(ctx) {
-        return this.success(useQueue(ctx.guild.id).disableShuffle())
+    execute(ctx, [guild]) {
+        return this.success(!!ctx.client.music.getQueue(guild ?? ctx.guild)?.disableShuffle())
     },
 })

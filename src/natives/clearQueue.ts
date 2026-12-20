@@ -1,17 +1,27 @@
-import { NativeFunction } from '@tryforge/forgescript'
-import { useQueue } from 'discord-player'
+/*
+* SPDX-License-Identifier: LGPL-3.0-or-later
+* Copyright © 2026 BotForge
+*/
+
+import { ArgType, NativeFunction } from "@tryforge/forgescript"
 
 export default new NativeFunction({
-    name: '$clearQueue',
-    version: '1.0.0',
-    description: 'Clear the guild queue.',
-    unwrap: false,
-    execute(ctx) {
-        const queue = useQueue(ctx.guild.id)
-        if (!queue) return this.customError('No queue found.')
-
-        queue.clear()
-
+    name: "$clearQueue",
+    version: "1.0.0",
+    description: "Clears the queue of a guild",
+    brackets: false,
+    unwrap: true,
+    args: [
+        {
+            name: "guild ID",
+            description: "The guild to pull queue from",
+            required: true,
+            rest: false,
+            type: ArgType.Guild,
+        },
+    ],
+    execute(ctx, [guild]) {
+        ctx.client.music.getQueue(guild ?? ctx.guild)?.clear()
         return this.success()
     },
 })

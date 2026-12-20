@@ -1,30 +1,32 @@
-import { MusicEventHandler } from '@handlers/MusicEventHandler'
-import { Context, Interpreter } from '@tryforge/forgescript'
-import { ForgeMusic } from '@structures/ForgeMusic'
-import { GuildQueueEvent } from 'discord-player'
+/*
+* SPDX-License-Identifier: LGPL-3.0-or-later
+* Copyright © 2026 BotForge
+*/
+
+import { Interpreter } from "@tryforge/forgescript"
+import { MusicEventHandler } from "../handlers/MusicEventHandler"
+import { Context } from "../structures/Context"
 
 export default new MusicEventHandler({
-    name: GuildQueueEvent.Connection,
-    description: 'Executed when a connection is created.',
+    name: "connection",
+    version: "1.0.0",
+    description: "Emitted when a voice connection is created",
     async listener(queue) {
-        const commands = this.getExtension(ForgeMusic).commands.get(
-            GuildQueueEvent.Connection
-        )
-        if (!commands) return
+        const commands = this.music.commands.get("connection")
 
         for (const command of commands) {
-            const context = new Context({
-                obj: queue.metadata.text,
+            const ctx = new Context({
+                obj: {
+                    channel: queue.metadata.text,
+                    guild: queue.guild,
+                    queue
+                },
                 client: this,
                 command,
-                environment: { queue },
                 data: command.compiled.code,
             })
 
-            await this.getExtension(ForgeMusic).player.context.provide(
-                context,
-                () => Interpreter.run(context)
-            )
+            Interpreter.run(ctx)
         }
     },
 })

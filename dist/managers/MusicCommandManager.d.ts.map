@@ -1,0 +1,1 @@
+{"version":3,"file":"MusicCommandManager.d.ts","sourceRoot":"","sources":["../../src/managers/MusicCommandManager.ts"],"names":[],"mappings":"AAKA,OAAO,EAAE,kBAAkB,EAAE,MAAM,uBAAuB,CAAA;AAC1D,OAAO,KAAK,EAAE,eAAe,EAAE,MAAM,gBAAgB,CAAA;AAErD;;GAEG;AACH,eAAO,MAAM,WAAW,qBAAqB,CAAA;AAE7C;;GAEG;AACH,qBAAa,mBAAoB,SAAQ,kBAAkB,CAAC,eAAe,CAAC;IACxE,WAAW,SAAc;CAC5B"}

@@ -1,26 +1,37 @@
 "use strict";
+/*
+* SPDX-License-Identifier: LGPL-3.0-or-later
+* Copyright © 2026 BotForge
+*/
 Object.defineProperty(exports, "__esModule", { value: true });
 const forgescript_1 = require("@tryforge/forgescript");
 const constants_1 = require("../utils/constants");
-const discord_player_1 = require("discord-player");
 exports.default = new forgescript_1.NativeFunction({
-    name: '$isFilterEnabled',
-    version: '1.0.0',
-    description: 'Check whether the provided filter is enabled.',
+    name: "$isFilterEnabled",
+    version: "1.0.0",
+    description: "Checks whether the provided filter is enabled",
     brackets: true,
     unwrap: true,
     args: [
-        forgescript_1.Arg.requiredEnum(constants_1.FFMPEGFilters, 'Filters', 'Filter names to be toggled.'),
+        {
+            name: "guild ID",
+            description: "The guild to pull queue from",
+            required: true,
+            rest: false,
+            type: forgescript_1.ArgType.Guild,
+        },
+        {
+            name: "filter",
+            description: "The filter to check",
+            required: true,
+            rest: false,
+            type: forgescript_1.ArgType.Enum,
+            enum: constants_1.FFMPEGFilter,
+        },
     ],
     output: forgescript_1.ArgType.Boolean,
-    async execute(ctx, [filter]) {
-        const queue = (0, discord_player_1.useQueue)(ctx.guild.id);
-        if (!queue)
-            return this.customError('No queue found.');
-        const allFilters = queue.filters.ffmpeg
-            .getFiltersEnabled()
-            .concat(queue.filters.ffmpeg.getFiltersDisabled());
-        const foundFilter = allFilters.find((fil) => fil.toLowerCase() === filter.toLowerCase());
-        return this.success(queue.filters.ffmpeg.isEnabled(foundFilter));
+    execute(ctx, [guild, filter]) {
+        return this.success(!!ctx.client.music.getQueue(guild)?.filters.ffmpeg.isEnabled(filter));
     },
 });
+//# sourceMappingURL=isFilterEnabled.js.map

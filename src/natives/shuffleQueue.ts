@@ -1,14 +1,28 @@
-import { ArgType, NativeFunction } from '@tryforge/forgescript'
-import { useQueue } from 'discord-player'
+/*
+* SPDX-License-Identifier: LGPL-3.0-or-later
+* Copyright © 2026 BotForge
+*/
+
+import { ArgType, NativeFunction } from "@tryforge/forgescript"
 
 export default new NativeFunction({
-    name: '$shuffleQueue',
-    version: '1.0.0',
+    name: "$shuffleQueue",
+    version: "1.0.0",
     description:
-        'Shuffle the queue when the current track ends, unlike $shuffleTracks that can be undone, this function does not mutates the queue.',
-    unwrap: false,
+        "Shuffles the queue when current track ends, returns bool. Does not mutate the queue unlike $shuffleTracks",
+    brackets: false,
+    unwrap: true,
+    args: [
+        {
+            name: "guild ID",
+            description: "The guild to pull queue from",
+            required: true,
+            rest: false,
+            type: ArgType.Guild,
+        },
+    ],
     output: ArgType.Boolean,
-    execute(ctx) {
-        return this.success(useQueue(ctx.guild.id).enableShuffle(true))
+    execute(ctx, [guild]) {
+        return this.success(!!ctx.client.music.getQueue(guild ?? ctx.guild)?.enableShuffle(true))
     },
 })

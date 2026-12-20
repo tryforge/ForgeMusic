@@ -1,48 +1,46 @@
 "use strict";
+/*
+* SPDX-License-Identifier: LGPL-3.0-or-later
+* Copyright © 2026 BotForge
+*/
 Object.defineProperty(exports, "__esModule", { value: true });
-exports.PLACEHOLDER_PATTERN = exports.FFMPEGFilters = void 0;
-/**
- * The list including the names of valid filters.
- */
-var FFMPEGFilters;
-(function (FFMPEGFilters) {
-    FFMPEGFilters["Bassboost_low"] = "Bassboost_low";
-    FFMPEGFilters["Bassboost"] = "Bassboost";
-    FFMPEGFilters["Bassboost_high"] = "Bassboost_high";
-    FFMPEGFilters["8d"] = "8d";
-    FFMPEGFilters["Vaporwave"] = "Vaporwave";
-    FFMPEGFilters["Nightcore"] = "Nightcore";
-    FFMPEGFilters["Lofi"] = "Lofi";
-    FFMPEGFilters["Phaser"] = "Phaser";
-    FFMPEGFilters["Tremolo"] = "Tremolo";
-    FFMPEGFilters["Vibrato"] = "Vibrato";
-    FFMPEGFilters["Reverse"] = "Reverse";
-    FFMPEGFilters["Treble"] = "Treble";
-    FFMPEGFilters["Normalizer2"] = "Normalizer2";
-    FFMPEGFilters["Normalizer"] = "Normalizer";
-    FFMPEGFilters["Surrounding"] = "Surrounding";
-    FFMPEGFilters["Pulsator"] = "Pulsator";
-    FFMPEGFilters["Subboost"] = "Subboost";
-    FFMPEGFilters["Karaoke"] = "Karaoke";
-    FFMPEGFilters["Flanger"] = "Flanger";
-    FFMPEGFilters["Gate"] = "Gate";
-    FFMPEGFilters["Haas"] = "Haas";
-    FFMPEGFilters["Mcompand"] = "Mcompand";
-    FFMPEGFilters["Mono"] = "Mono";
-    FFMPEGFilters["Mstlr"] = "Mstlr";
-    FFMPEGFilters["Mstrr"] = "Mstrr";
-    FFMPEGFilters["Compressor"] = "Compressor";
-    FFMPEGFilters["Expander"] = "Expander";
-    FFMPEGFilters["Softlimiter"] = "Softlimiter";
-    FFMPEGFilters["Chorus"] = "Chorus";
-    FFMPEGFilters["Chorus2d"] = "Chorus2d";
-    FFMPEGFilters["Chorus3d"] = "Chorus3d";
-    FFMPEGFilters["Fadein"] = "Fadein";
-    FFMPEGFilters["Dim"] = "Dim";
-    FFMPEGFilters["Earrape"] = "Earrape";
-    FFMPEGFilters["Silenceremove"] = "Silenceremove";
-})(FFMPEGFilters || (exports.FFMPEGFilters = FFMPEGFilters = {}));
-/**
- * Capture pattern for song placeholders.
- */
-exports.PLACEHOLDER_PATTERN = /\{[a-zA-Z0-9._]+(?:\.[a-zA-Z0-9._]+)*\}/g;
+exports.FFMPEGFilter = void 0;
+var FFMPEGFilter;
+(function (FFMPEGFilter) {
+    FFMPEGFilter["Bassboost"] = "bassboost";
+    FFMPEGFilter["BassboostLow"] = "bassboost_low";
+    FFMPEGFilter["BassboostHigh"] = "bassboost_high";
+    FFMPEGFilter["8D"] = "8D";
+    FFMPEGFilter["Vaporwave"] = "vaporwave";
+    FFMPEGFilter["Nightcore"] = "nightcore";
+    FFMPEGFilter["Lofi"] = "lofi";
+    FFMPEGFilter["Phaser"] = "phaser";
+    FFMPEGFilter["Tremolo"] = "tremolo";
+    FFMPEGFilter["Vibrato"] = "vibrato";
+    FFMPEGFilter["Reverse"] = "reverse";
+    FFMPEGFilter["Treble"] = "treble";
+    FFMPEGFilter["Normalizer"] = "normalizer";
+    FFMPEGFilter["Normalizer2"] = "normalizer2";
+    FFMPEGFilter["Surrounding"] = "surrounding";
+    FFMPEGFilter["Pulsator"] = "pulsator";
+    FFMPEGFilter["Subboost"] = "subboost";
+    FFMPEGFilter["Karaoke"] = "karaoke";
+    FFMPEGFilter["Flanger"] = "flanger";
+    FFMPEGFilter["Gate"] = "gate";
+    FFMPEGFilter["Haas"] = "haas";
+    FFMPEGFilter["Mcompand"] = "mcompand";
+    FFMPEGFilter["Mono"] = "mono";
+    FFMPEGFilter["Mstlr"] = "mstlr";
+    FFMPEGFilter["Mstrr"] = "mstrr";
+    FFMPEGFilter["Compressor"] = "compressor";
+    FFMPEGFilter["Expander"] = "expander";
+    FFMPEGFilter["Softlimiter"] = "softlimiter";
+    FFMPEGFilter["Chorus"] = "chorus";
+    FFMPEGFilter["Chorus2d"] = "chorus2d";
+    FFMPEGFilter["Chorus3d"] = "chorus3d";
+    FFMPEGFilter["Fadein"] = "fadein";
+    FFMPEGFilter["Dim"] = "dim";
+    FFMPEGFilter["Earrape"] = "earrape";
+    FFMPEGFilter["Silenceremove"] = "silenceremove";
+})(FFMPEGFilter || (exports.FFMPEGFilter = FFMPEGFilter = {}));
+//# sourceMappingURL=constants.js.map

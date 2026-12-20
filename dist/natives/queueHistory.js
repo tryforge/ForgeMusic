@@ -1,49 +1,59 @@
 "use strict";
+/*
+* SPDX-License-Identifier: LGPL-3.0-or-later
+* Copyright © 2026 BotForge
+*/
 Object.defineProperty(exports, "__esModule", { value: true });
 const forgescript_1 = require("@tryforge/forgescript");
-const constants_1 = require("../utils/constants");
-const node_vm_1 = require("node:vm");
-const discord_player_1 = require("discord-player");
+const format_1 = require("../utils/format");
 exports.default = new forgescript_1.NativeFunction({
-    name: '$queueHistory',
-    description: 'Returns queue history songs resolving the given text placeholders.',
-    version: '1.0.0',
+    name: "$queueHistory",
+    version: "1.0.0",
+    description: "Returns the played tracks using a text template",
     brackets: false,
     unwrap: true,
     args: [
-        forgescript_1.Arg.optionalNumber('Start Index', 'The queue song start index.'),
-        forgescript_1.Arg.optionalNumber('Limit', 'The amount of queue history songs to be retrieved.'),
-        forgescript_1.Arg.optionalString('Text', 'The text to be resolved.'),
-        forgescript_1.Arg.optionalString('Separator', 'The separator for each result.'),
+        {
+            name: "guild ID",
+            description: "The guild to pull queue from",
+            required: true,
+            rest: false,
+            type: forgescript_1.ArgType.Guild,
+        },
+        {
+            name: "index",
+            description: "The index of the first track",
+            rest: false,
+            type: forgescript_1.ArgType.Number,
+        },
+        {
+            name: "limit",
+            description: "The amount of tracks to retrieve",
+            rest: false,
+            type: forgescript_1.ArgType.Number,
+        },
+        {
+            name: "text",
+            description: "The template of each track. Supports {position} and {track.*} placeholders",
+            rest: false,
+            type: forgescript_1.ArgType.String,
+        },
+        {
+            name: "separator",
+            description: "The separator to use for each result",
+            rest: false,
+            type: forgescript_1.ArgType.String,
+            default: ", ",
+        },
     ],
     output: forgescript_1.ArgType.String,
-    async execute(ctx, [index, limit, text, separator]) {
-        const queue = (0, discord_player_1.useQueue)(ctx.guild.id);
+    execute(ctx, [guild, index, limit, text, sep]) {
+        const queue = ctx.client.music.getQueue(guild ?? ctx.guild);
         if (!queue)
-            return this.customError('No queue found.');
-        let tracks = queue.history.tracks.data;
-        if (index)
-            tracks = tracks.slice(index, limit ?? undefined);
-        const resolvedTracks = [];
-        text ??= '{position} {track.title} | {track.requestedBy}';
-        let i = 0, advance = () => i++;
-        for (const track of tracks) {
-            let result = text.replace(/\{position\}/g, String(i + 1));
-            const matches = result.match(constants_1.PLACEHOLDER_PATTERN) ?? [];
-            if (matches.length === 0) {
-                resolvedTracks.push(result);
-                advance();
-                continue;
-            }
-            const context = (0, node_vm_1.createContext)({ track });
-            for (const match of matches) {
-                const placeholderValue = match.slice(1, -1);
-                const placeholderResult = (0, node_vm_1.runInContext)(placeholderValue, context);
-                result = result.replace(new RegExp(match, 'g'), placeholderResult);
-            }
-            resolvedTracks.push(result);
-            advance();
-        }
-        return this.success(resolvedTracks.join(separator ?? ','));
+            return this.success();
+        const start = index ?? 0;
+        const tracks = queue.history.tracks.data.slice(start, limit ? start + limit : undefined);
+        return this.success((0, format_1.formatTracks)(tracks, text || format_1.DEFAULT_TEMPLATE, sep ?? ", ", start));
     },
 });
+//# sourceMappingURL=queueHistory.js.map

@@ -1,66 +1,59 @@
-import { Arg, ArgType, NativeFunction } from '@tryforge/forgescript'
-import { PLACEHOLDER_PATTERN } from '@utils/constants'
-import { createContext, runInContext } from 'node:vm'
-import { useQueue } from 'discord-player'
+/*
+* SPDX-License-Identifier: LGPL-3.0-or-later
+* Copyright © 2026 BotForge
+*/
+
+import { ArgType, NativeFunction } from "@tryforge/forgescript"
+import { DEFAULT_TEMPLATE, formatTracks } from "../utils/format"
 
 export default new NativeFunction({
-    name: '$queueHistory',
-    description:
-        'Returns queue history songs resolving the given text placeholders.',
-    version: '1.0.0',
+    name: "$queueHistory",
+    version: "1.0.0",
+    description: "Returns the played tracks using a text template",
     brackets: false,
     unwrap: true,
     args: [
-        Arg.optionalNumber('Start Index', 'The queue song start index.'),
-        Arg.optionalNumber(
-            'Limit',
-            'The amount of queue history songs to be retrieved.'
-        ),
-        Arg.optionalString('Text', 'The text to be resolved.'),
-        Arg.optionalString('Separator', 'The separator for each result.'),
+        {
+            name: "guild ID",
+            description: "The guild to pull queue from",
+            required: true,
+            rest: false,
+            type: ArgType.Guild,
+        },
+        {
+            name: "index",
+            description: "The index of the first track",
+            rest: false,
+            type: ArgType.Number,
+        },
+        {
+            name: "limit",
+            description: "The amount of tracks to retrieve",
+            rest: false,
+            type: ArgType.Number,
+        },
+        {
+            name: "text",
+            description: "The template of each track. Supports {position} and {track.*} placeholders",
+            rest: false,
+            type: ArgType.String,
+        },
+        {
+            name: "separator",
+            description: "The separator to use for each result",
+            rest: false,
+            type: ArgType.String,
+            default: ", ",
+        },
     ],
     output: ArgType.String,
-    async execute(ctx, [index, limit, text, separator]) {
-        const queue = useQueue(ctx.guild.id)
-        if (!queue) return this.customError('No queue found.')
+    execute(ctx, [guild, index, limit, text, sep]) {
+        const queue = ctx.client.music.getQueue(guild ?? ctx.guild)
+        if (!queue) return this.success()
 
-        let tracks = queue.history.tracks.data
-        if (index) tracks = tracks.slice(index, limit ?? undefined)
+        const start = index ?? 0
+        const tracks = queue.history.tracks.data.slice(start, limit ? start + limit : undefined)
 
-        const resolvedTracks: string[] = []
-
-        text ??= '{position} {track.title} | {track.requestedBy}'
-
-        let i = 0,
-            advance = () => i++
-        for (const track of tracks) {
-            let result = text.replace(/\{position\}/g, String(i + 1))
-
-            const matches = result.match(PLACEHOLDER_PATTERN) ?? []
-            if (matches.length === 0) {
-                resolvedTracks.push(result)
-                advance()
-                continue
-            }
-
-            const context = createContext({ track })
-            for (const match of matches) {
-                const placeholderValue = match.slice(1, -1)
-                const placeholderResult = runInContext(
-                    placeholderValue,
-                    context
-                )
-
-                result = result.replace(
-                    new RegExp(match, 'g'),
-                    placeholderResult
-                )
-            }
-
-            resolvedTracks.push(result)
-            advance()
-        }
-
-        return this.success(resolvedTracks.join(separator ?? ','))
+        return this.success(formatTracks(tracks, text || DEFAULT_TEMPLATE, sep ?? ", ", start))
     },
 })

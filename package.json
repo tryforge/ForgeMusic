@@ -1,59 +1,53 @@
 {
-  "name": "@tryforge/forge.music",
-  "version": "1.0.1",
-  "description": "Extension to add music functionality to your ForgeScript bot.",
-  "main": "./dist/index.js",
-  "types": "./types/index.d.ts",
-  "scripts": {
-    "build": "tsc -p tsconfig.json && tsc-alias -p tsconfig.json && node ./dist/docgen.js && bun run prettier",
-    "test": "node ./__test__",
-    "prettier": "prettier ./src/ --write"
-  },
-  "keywords": [
-    "forgescript",
-    "forge",
-    "music",
-    "botforge",
-    "bdfd-music"
-  ],
-  "author": "BotForge",
-  "packageManager": "bun@1.3.9",
-  "license": "GPL-3.0",
-  "devDependencies": {
-    "@tryforge/forgescript": "^2.6.0",
-    "ascii-table3": "^0.9.0",
-    "discord-player-deezer": "^2.6.0",
-    "discord-player-soundcloud": "^1.0.7",
-    "discord-player-spotify": "^1.1.9",
-    "discord-player-youtubei": "^2.0.0-dev.2",
-    "discord.js": "^14.25.1",
-    "dotenv": "^16.6.1",
-    "googlevideo": "^4.0.4",
-    "prettier": "3.5.1",
-    "tsc-alias": "^1.8.16",
-    "typescript": "^5.9.3"
-  },
-  "dependencies": {
-    "@discord-player/extractor": "^7.2.0",
-    "@snazzah/davey": "^0.1.10",
-    "discord-player": "^7.2.0"
-  },
-  "pnpm": {
-    "peerDependencyRules": {
-      "allowedVersions": {
-        "@discord-player/extractor": "7"
-      }
+    "name": "@tryforge/forge.music",
+    "version": "2.0.0",
+    "description": "Extension to add music functionality to your ForgeScript bot.",
+    "types": "dist/index.d.ts",
+    "main": "dist/index.js",
+    "scripts": {
+        "prepublishOnly": "tsc",
+        "check": "tsc --noEmit",
+        "compile": "tsc -p tsconfig.json",
+        "build": "tsc -p tsconfig.build.json && node dist/@build/license && npm run compile",
+        "docgen": "npm run build && node dist/@build/docs && node dist/docgen && npm run compile",
+        "commit": "npm run docgen && node dist/@build/commit",
+        "test": "npm run build && node dist/__tests__/runner"
+    },
+    "keywords": [
+        "forgescript",
+        "forge",
+        "music",
+        "botforge",
+        "bdfd-music"
+    ],
+    "author": "BotForge",
+    "license": "LGPL-3.0-or-later",
+    "homepage": "https://docs.botforge.org/packages/forgemusic",
+    "repository": {
+        "type": "git",
+        "url": "git+https://github.com/tryforge/ForgeMusic.git"
+    },
+    "bugs": {
+        "url": "https://github.com/tryforge/ForgeMusic/issues"
+    },
+    "dependencies": {
+        "@discord-player/extractor": "^7.2.0",
+        "@snazzah/davey": "^0.2.1",
+        "discord-player": "^7.2.0"
+    },
+    "peerDependencies": {
+        "@tryforge/forgescript": "^2.8.0",
+        "discord.js": "^14.28.1"
+    },
+    "devDependencies": {
+        "@tryforge/forgescript": "github:tryforge/ForgeScript#dev",
+        "@types/node": "^26.6.12",
+        "discord.js": "^14.28.1",
+        "prettier": "^3.10.3",
+        "typedoc": "^0.28.20",
+        "typescript": "^6.0.3"
+    },
+    "engines": {
+        "node": ">=22"
     }
-  },
-  "homepage": "https://docs.botforge.org/?p=ForgeMusic",
-  "repository": {
-    "type": "git",
-    "url": "https://github.com/tryforge/ForgeMusic.git"
-  },
-  "bugs": {
-    "url": "https://github.com/tryforge/ForgeMusic/issues"
-  },
-  "trustedDependencies": [
-    "youtube-dl-exec"
-  ]
 }

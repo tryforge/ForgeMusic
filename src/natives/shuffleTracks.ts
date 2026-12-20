@@ -1,16 +1,27 @@
-import { NativeFunction } from '@tryforge/forgescript'
-import { useMainPlayer } from 'discord-player'
+/*
+* SPDX-License-Identifier: LGPL-3.0-or-later
+* Copyright © 2026 BotForge
+*/
+
+import { ArgType, NativeFunction } from "@tryforge/forgescript"
 
 export default new NativeFunction({
-    name: '$shuffleTracks',
-    version: '1.0.0',
-    description: 'Shuffle the current guild queue.',
-    unwrap: false,
-    execute(ctx) {
-        const player = useMainPlayer()
-
-        player.queues.get(ctx.guild.id).tracks.shuffle()
-
+    name: "$shuffleTracks",
+    version: "1.0.0",
+    description: "Shuffles the tracks of the queue",
+    brackets: false,
+    unwrap: true,
+    args: [
+        {
+            name: "guild ID",
+            description: "The guild to pull queue from",
+            required: true,
+            rest: false,
+            type: ArgType.Guild,
+        },
+    ],
+    execute(ctx, [guild]) {
+        ctx.client.music.getQueue(guild ?? ctx.guild)?.tracks.shuffle()
         return this.success()
     },
 })
