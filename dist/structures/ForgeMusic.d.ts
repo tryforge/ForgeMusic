@@ -6,34 +6,41 @@ import type { QueueMetadata } from "../handlers";
 import { MusicCommandManager } from "../managers";
 /**
  * An extractor class, optionally followed by its options.
+ *
  * @example
  * ```ts
  * extractors: [SpotifyExtractor, [YoutubeiExtractor, { streamOptions: {} }]]
  * ```
  */
 export type ExtractorEntry = typeof BaseExtractor<any> | readonly [extractor: typeof BaseExtractor<any>, options?: object];
+/**
+ * The options used to configure the extension.
+ */
 export interface IForgeMusicOptions {
     /**
-     * Events your commands can listen to, or `"all"` for every supported one.
-     * `Error` and `PlayerError` are always listened to, so you never need to add them.
+     * The events your commands can listen to, or `"all"` for every supported event.
+     * {@link GuildQueueEvent.Error} and {@link GuildQueueEvent.PlayerError} are always listened to,
+     * so you never need to add them.
      */
     events?: GuildQueueEvent[] | "all";
     /**
-     * Extractors (audio providers) to register when the extension starts.
-     * @example [...DefaultExtractors, YoutubeiExtractor]
+     * The extractors (audio providers) to register when the extension starts.
+     *
+     * @example
+     * [...DefaultExtractors, YoutubeiExtractor]
      */
     extractors?: ExtractorEntry[];
     /**
-     * Options applied to every queue created by `$playTrack` and `$searchTrack`.
+     * The options applied to every queue created by `$playTrack` and `$searchTrack`.
      */
     queueOptions?: Omit<GuildNodeCreateOptions<QueueMetadata>, "metadata">;
     /**
-     * Options passed straight to the discord-player `Player`.
+     * The options passed straight to the {@link Player}.
      */
     playerOptions?: PlayerInitOptions;
 }
 /**
- * Events that can't be used with this extension.
+ * The events that can't be used with this extension.
  */
 export declare const UNSUPPORTED_EVENTS: readonly GuildQueueEvent[];
 /**
@@ -41,7 +48,8 @@ export declare const UNSUPPORTED_EVENTS: readonly GuildQueueEvent[];
  */
 export declare const AllEvents: GuildQueueEvent[];
 /**
- * The entrypoint of the music system.
+ * The entrypoint of the extension.
+ *
  * @example
  * ```ts
  * const music = new ForgeMusic({
@@ -56,11 +64,11 @@ export declare class ForgeMusic extends ForgeExtension {
     description: string;
     version: string;
     /**
-     * The discord-player instance used by the extension.
+     * The {@link Player} instance used by this extension.
      */
     player: Player;
     /**
-     * Stores the commands that run on music events.
+     * The command manager used by this extension.
      */
     commands: MusicCommandManager;
     /**
@@ -73,16 +81,28 @@ export declare class ForgeMusic extends ForgeExtension {
     readonly events: GuildQueueEvent[];
     constructor(options?: IForgeMusicOptions);
     init(client: ForgeClient): void;
-    getQueue(guild?: GuildResolvable | null): GuildQueue<QueueMetadata> | null;
     /**
      * Registers extractors (audio providers) in the player.
+     * @param entries The extractor entries to register.
      */
     addExtractors(...entries: ExtractorEntry[]): Promise<void>;
     /**
+     * Returns the queue instance of a guild.
+     * @param guild The guild to pull queue from.
+     */
+    getQueue(guild?: GuildResolvable | null): GuildQueue<QueueMetadata> | null;
+    /**
      * Returns the options used when creating a queue for a text channel.
+     * @param channel The text channel to include.
      */
     createQueueOptions(channel: GuildTextBasedChannel): GuildNodeCreateOptions<QueueMetadata>;
+    /**
+     * Returns the path to events folder.
+     */
     private get eventsLocation();
+    /**
+     * Returns the path to native functions folder.
+     */
     private get nativesLocation();
 }
 declare module "@tryforge/forgescript" {
@@ -93,6 +113,9 @@ declare module "@tryforge/forgescript" {
         track: Track | null;
     }
     interface ForgeClient {
+        /**
+         * The instance of this extension.
+         */
         music: ForgeMusic;
     }
 }

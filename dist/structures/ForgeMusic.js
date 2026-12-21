@@ -11,7 +11,7 @@ const managers_1 = require("../managers");
 const package_json_1 = require("../../package.json");
 const node_path_1 = require("node:path");
 /**
- * Events that can't be used with this extension.
+ * The events that can't be used with this extension.
  */
 exports.UNSUPPORTED_EVENTS = [
     discord_player_1.GuildQueueEvent.VoiceStateUpdate,
@@ -23,11 +23,12 @@ exports.UNSUPPORTED_EVENTS = [
  */
 exports.AllEvents = Object.values(discord_player_1.GuildQueueEvent).filter((event) => !exports.UNSUPPORTED_EVENTS.includes(event));
 /**
- * Events that must always be listened to, otherwise discord-player throws.
+ * The events that must always be listened to, otherwise `discord-player` throws.
  */
 const REQUIRED_EVENTS = [discord_player_1.GuildQueueEvent.Error, discord_player_1.GuildQueueEvent.PlayerError];
 /**
- * The entrypoint of the music system.
+ * The entrypoint of the extension.
+ *
  * @example
  * ```ts
  * const music = new ForgeMusic({
@@ -42,11 +43,11 @@ class ForgeMusic extends forgescript_1.ForgeExtension {
     description = package_json_1.description;
     version = package_json_1.version;
     /**
-     * The discord-player instance used by the extension.
+     * The {@link Player} instance used by this extension.
      */
     player;
     /**
-     * Stores the commands that run on music events.
+     * The command manager used by this extension.
      */
     commands;
     /**
@@ -63,14 +64,14 @@ class ForgeMusic extends forgescript_1.ForgeExtension {
         const requested = options.events === "all" ? exports.AllEvents : (options.events ?? []);
         const invalid = requested.filter((event) => exports.UNSUPPORTED_EVENTS.includes(event));
         if (invalid.length) {
-            throw new Error(`ForgeMusic does not support following events: ${invalid.join(", ")}`);
+            throw new Error(`[ForgeMusic] Unsupported events: ${invalid.join(", ")}`);
         }
         this.events = [...new Set([...REQUIRED_EVENTS, ...requested])];
     }
     init(client) {
         client.music = this;
         if (!client.options.intents.has("GuildVoiceStates")) {
-            forgescript_1.Logger.warn(`ForgeMusic requires the "GuildVoiceStates" intent to work.`);
+            forgescript_1.Logger.warn(`[ForgeMusic] Intent "GuildVoiceStates" must be defined for the extension to function.`);
         }
         this.player = new discord_player_1.Player(client, this.options.playerOptions);
         this.commands = new managers_1.MusicCommandManager(client);
@@ -79,15 +80,13 @@ class ForgeMusic extends forgescript_1.ForgeExtension {
         client.events.load(managers_1.HandlerName, this.events);
         if (this.options.extractors?.length) {
             this.ready = this.addExtractors(...this.options.extractors)
-                .then(() => forgescript_1.Logger.info("Extractors loaded successfully!"))
-                .catch((error) => forgescript_1.Logger.error(`Unable to load following extractors: ${error}`));
+                .then(() => forgescript_1.Logger.info("[ForgeMusic] Extractors loaded successfully!"))
+                .catch((error) => forgescript_1.Logger.error(`[ForgeMusic] Unable to load extractors: ${error}`));
         }
-    }
-    getQueue(guild) {
-        return guild ? (this.player.nodes.get(guild) ?? null) : null;
     }
     /**
      * Registers extractors (audio providers) in the player.
+     * @param entries The extractor entries to register.
      */
     async addExtractors(...entries) {
         for (const entry of entries) {
@@ -96,16 +95,30 @@ class ForgeMusic extends forgescript_1.ForgeExtension {
         }
     }
     /**
+     * Returns the queue instance of a guild.
+     * @param guild The guild to pull queue from.
+     */
+    getQueue(guild) {
+        return guild ? (this.player.nodes.get(guild) ?? null) : null;
+    }
+    /**
      * Returns the options used when creating a queue for a text channel.
+     * @param channel The text channel to include.
      */
     createQueueOptions(channel) {
         return { ...this.options.queueOptions, metadata: { text: channel } };
     }
+    /**
+     * Returns the path to events folder.
+     */
     get eventsLocation() {
-        return (0, node_path_1.join)(__dirname, "events");
+        return (0, node_path_1.join)(__dirname, "..", "events");
     }
+    /**
+     * Returns the path to native functions folder.
+     */
     get nativesLocation() {
-        return (0, node_path_1.join)(__dirname, "natives");
+        return (0, node_path_1.join)(__dirname, "..", "natives");
     }
 }
 exports.ForgeMusic = ForgeMusic;

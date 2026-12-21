@@ -4,7 +4,7 @@
 */
 
 import { AudioFilters, type GuildQueue } from "discord-player"
-import type { FFMPEGFilter } from "./constants"
+import type { FFMPEGFilter } from "../types"
 
 type FilterName = (typeof AudioFilters.names)[number]
 

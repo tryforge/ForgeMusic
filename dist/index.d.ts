@@ -4,4 +4,5 @@ export { AttachmentExtractor, DefaultExtractors, GuildQueueEvent, QueryType, Que
 export * from "./handlers";
 export * from "./managers";
 export * from "./structures";
+export * from "./types";
 //# sourceMappingURL=index.d.ts.map

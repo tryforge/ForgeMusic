@@ -7,11 +7,11 @@ Object.defineProperty(exports, "__esModule", { value: true });
 exports.MusicCommandManager = exports.HandlerName = void 0;
 const forgescript_1 = require("@tryforge/forgescript");
 /**
- * Handler name used to register the music events and commands.
+ * The handler name used to register the music events and commands.
  */
 exports.HandlerName = "ForgeMusicEvents";
 /**
- * Stores the commands that run when a music event is emitted.
+ * The command manager used by this extension.
  */
 class MusicCommandManager extends forgescript_1.BaseCommandManager {
     handlerName = exports.HandlerName;

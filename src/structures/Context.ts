@@ -5,13 +5,28 @@
 
 import { Context as BaseContext, IContextCache, IRunnable, IStates, Sendable } from "@tryforge/forgescript"
 import { GuildQueue, Track, type BiquadFilters, type QueueFilters } from "discord-player"
+import type {
+    CommonResamplerFilterPreset,
+    CompressorParameters,
+    DSPFilter,
+    EqualizerBand,
+    ReverbParameters
+} from "../types"
 import contextNoop from "../functions/contextNoop"
 
 export type ExtendedSendable = Sendable | GuildQueue | Track
 
 export interface IExtendedStates extends IStates {
-    filters: BiquadFilters | (keyof QueueFilters)[] | string[] | object[]
+    filters:
+    | BiquadFilters
+    | CommonResamplerFilterPreset
+    | ReverbParameters
+    | CompressorParameters
+    | EqualizerBand[]
+    | DSPFilter[]
+    | (keyof QueueFilters)[]
     volume: number
+    rate: number
 }
 
 export type ExtendedStates = {

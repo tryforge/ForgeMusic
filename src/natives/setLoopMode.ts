@@ -9,7 +9,7 @@ import { QueueRepeatMode } from "discord-player"
 export default new NativeFunction({
     name: "$setLoopMode",
     version: "1.0.0",
-    description: "Sets the loop mode of current queue",
+    description: "Sets the loop mode of a queue",
     aliases: ["$setRepeatMode"],
     brackets: true,
     unwrap: true,

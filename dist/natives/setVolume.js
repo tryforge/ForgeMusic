@@ -8,7 +8,7 @@ const forgescript_1 = require("@tryforge/forgescript");
 exports.default = new forgescript_1.NativeFunction({
     name: "$setVolume",
     version: "1.0.0",
-    description: "Sets the volume of current queue, returns bool",
+    description: "Sets the volume of a queue, returns bool",
     brackets: true,
     unwrap: true,
     args: [

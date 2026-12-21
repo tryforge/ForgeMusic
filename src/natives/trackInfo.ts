@@ -26,7 +26,7 @@ export default new NativeFunction({
             description: "The track properties to be accessed",
             required: true,
             rest: true,
-            type: ArgType.Enum,
+            type: ArgType.String,
         },
     ],
     output: ArgType.String,

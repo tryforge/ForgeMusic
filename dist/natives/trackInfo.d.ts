@@ -10,7 +10,7 @@ declare const _default: NativeFunction<[{
     description: string;
     required: true;
     rest: true;
-    type: ArgType.Enum;
+    type: ArgType.String;
 }], true, true>;
 export default _default;
 //# sourceMappingURL=trackInfo.d.ts.map

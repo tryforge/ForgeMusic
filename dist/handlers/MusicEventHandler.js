@@ -7,7 +7,7 @@ Object.defineProperty(exports, "__esModule", { value: true });
 exports.MusicEventHandler = void 0;
 const forgescript_1 = require("@tryforge/forgescript");
 /**
- * Event handler that binds a ForgeScript listener to the music player.
+ * The event handler used by this extension.
  */
 class MusicEventHandler extends forgescript_1.BaseEventHandler {
     register(client) {

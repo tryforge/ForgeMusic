@@ -5,7 +5,7 @@
 
 import { ArgType, NativeFunction } from "@tryforge/forgescript"
 import { applyFilters } from "../utils/filters"
-import { FFMPEGFilter } from "../utils/constants"
+import { FFMPEGFilter } from "../types"
 
 export default new NativeFunction({
     name: "$disableFilters",

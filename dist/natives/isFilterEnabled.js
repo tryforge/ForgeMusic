@@ -5,7 +5,7 @@
 */
 Object.defineProperty(exports, "__esModule", { value: true });
 const forgescript_1 = require("@tryforge/forgescript");
-const constants_1 = require("../utils/constants");
+const types_1 = require("../types");
 exports.default = new forgescript_1.NativeFunction({
     name: "$isFilterEnabled",
     version: "1.0.0",
@@ -26,7 +26,7 @@ exports.default = new forgescript_1.NativeFunction({
             required: true,
             rest: false,
             type: forgescript_1.ArgType.Enum,
-            enum: constants_1.FFMPEGFilter,
+            enum: types_1.FFMPEGFilter,
         },
     ],
     output: forgescript_1.ArgType.Boolean,

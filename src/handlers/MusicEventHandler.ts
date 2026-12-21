@@ -8,7 +8,7 @@ import { GuildQueueEvent, type GuildQueueEvents } from "discord-player"
 import type { GuildTextBasedChannel } from "discord.js"
 
 /**
- * Metadata attached to every queue created by this extension.
+ * The metadata attached to every queue created by this extension.
  */
 export interface QueueMetadata {
     /**
@@ -18,14 +18,14 @@ export interface QueueMetadata {
 }
 
 /**
- * Parameters of every music event, keyed by event name.
+ * The parameters of every music event.
  */
 export type TypedGuildQueueEvents = {
     [K in GuildQueueEvent]: Parameters<GuildQueueEvents<QueueMetadata>[K]>
 }
 
 /**
- * Event handler that binds a ForgeScript listener to the music player.
+ * The event handler used by this extension.
  */
 export class MusicEventHandler<
     Events extends TypedGuildQueueEvents = TypedGuildQueueEvents,

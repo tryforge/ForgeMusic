@@ -5,7 +5,7 @@
 */
 Object.defineProperty(exports, "__esModule", { value: true });
 const forgescript_1 = require("@tryforge/forgescript");
-const constants_1 = require("../utils/constants");
+const types_1 = require("../types");
 exports.default = new forgescript_1.NativeFunction({
     name: "$getEnabledFilters",
     version: "1.0.0",
@@ -28,7 +28,7 @@ exports.default = new forgescript_1.NativeFunction({
             default: ", ",
         },
     ],
-    output: (0, forgescript_1.array)(constants_1.FFMPEGFilter),
+    output: (0, forgescript_1.array)(types_1.FFMPEGFilter),
     execute(ctx, [guild, sep]) {
         return this.success(ctx.client.music.getQueue(guild ?? ctx.guild)?.filters.ffmpeg.getFiltersEnabled().join(sep ?? ", "));
     },

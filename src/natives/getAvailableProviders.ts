@@ -4,7 +4,6 @@
 */
 
 import { ArgType, array, NativeFunction } from "@tryforge/forgescript"
-import { useMainPlayer } from "discord-player"
 
 export default new NativeFunction({
     name: "$getAvailableProviders",
@@ -23,7 +22,7 @@ export default new NativeFunction({
     ],
     output: array<ArgType.String>(),
     execute(ctx, [sep]) {
-        const names = [...useMainPlayer().extractors.store.values()].map((x) =>
+        const names = [...ctx.client.music.player.extractors.store.values()].map((x) =>
             x.constructor.name.replace("Extractor", "").replace(/[^a-zA-Z+]/g, "")
         )
 

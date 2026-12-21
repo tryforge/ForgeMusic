@@ -1,5 +1,5 @@
 import { ArgType, NativeFunction } from "@tryforge/forgescript";
-import { FFMPEGFilter } from "../utils/constants";
+import { FFMPEGFilter } from "../types";
 declare const _default: NativeFunction<[{
     name: string;
     description: string;

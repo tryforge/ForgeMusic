@@ -29,4 +29,5 @@ Object.defineProperty(exports, "QueueRepeatMode", { enumerable: true, get: funct
 __exportStar(require("./handlers"), exports);
 __exportStar(require("./managers"), exports);
 __exportStar(require("./structures"), exports);
+__exportStar(require("./types"), exports);
 //# sourceMappingURL=index.js.map

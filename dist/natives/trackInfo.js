@@ -25,7 +25,7 @@ exports.default = new forgescript_1.NativeFunction({
             description: "The track properties to be accessed",
             required: true,
             rest: true,
-            type: forgescript_1.ArgType.Enum,
+            type: forgescript_1.ArgType.String,
         },
     ],
     output: forgescript_1.ArgType.String,

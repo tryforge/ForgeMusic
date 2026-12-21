@@ -11,15 +11,14 @@ exports.default = new MusicEventHandler_1.MusicEventHandler({
     name: "playerSeek",
     version: "2.0.0",
     description: "Emitted when the audio player seeks the current track",
-    async listener(queue, track) {
+    async listener(queue, seek) {
         const commands = this.music.commands.get("playerSeek");
         for (const command of commands) {
             const ctx = new Context_1.Context({
                 obj: {
                     channel: queue.metadata.text,
                     guild: queue.guild,
-                    queue,
-                    track
+                    queue
                 },
                 client: this,
                 command,

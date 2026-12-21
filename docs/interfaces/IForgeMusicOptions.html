@@ -10,9 +10,12 @@
 <ul class="tsd-breadcrumb" aria-label="Breadcrumb">
 <li><a href="" aria-current="page">IForgeMusicOptions</a></li></ul>
 <h1>Interface IForgeMusicOptions</h1></div>
+<section class="tsd-panel tsd-comment">
+<div class="tsd-comment tsd-typography"><p>The options used to configure the extension.</p>
+</div></section>
 <div class="tsd-signature"><span class="tsd-signature-keyword">interface</span> <span class="tsd-kind-interface">IForgeMusicOptions</span> <span class="tsd-signature-symbol">{</span><br/>    <a class="tsd-kind-property" href="#events">events</a><span class="tsd-signature-symbol">?:</span> <a href="../types/GuildQueueEvent.html" class="tsd-signature-type tsd-kind-type-alias">GuildQueueEvent</a><span class="tsd-signature-symbol">[]</span> <span class="tsd-signature-symbol">|</span> <span class="tsd-signature-type">&quot;all&quot;</span><span class="tsd-signature-symbol">;</span><br/>    <a class="tsd-kind-property" href="#extractors">extractors</a><span class="tsd-signature-symbol">?:</span> <a href="../types/ExtractorEntry.html" class="tsd-signature-type tsd-kind-type-alias">ExtractorEntry</a><span class="tsd-signature-symbol">[]</span><span class="tsd-signature-symbol">;</span><br/>    <a class="tsd-kind-property" href="#playeroptions">playerOptions</a><span class="tsd-signature-symbol">?:</span> <span class="tsd-signature-type">PlayerInitOptions</span><span class="tsd-signature-symbol">;</span><br/>    <a class="tsd-kind-property" href="#queueoptions">queueOptions</a><span class="tsd-signature-symbol">?:</span> <span class="tsd-signature-type">Omit</span><span class="tsd-signature-symbol">&lt;</span><span class="tsd-signature-type">GuildNodeCreateOptions</span><span class="tsd-signature-symbol">&lt;</span><a href="QueueMetadata.html" class="tsd-signature-type tsd-kind-interface">QueueMetadata</a><span class="tsd-signature-symbol">&gt;</span><span class="tsd-signature-symbol">,</span> <span class="tsd-signature-type">&quot;metadata&quot;</span><span class="tsd-signature-symbol">&gt;</span><span class="tsd-signature-symbol">;</span><br/><span class="tsd-signature-symbol">}</span></div><aside class="tsd-sources">
 <ul>
-<li>Defined in src/structures/ForgeMusic.ts:33</li></ul></aside>
+<li>Defined in <a href="https://github.com/tryforge/ForgeMusic/blob/dev/src/structures/ForgeMusic.ts#L37">src/structures/ForgeMusic.ts:37</a></li></ul></aside>
 <section class="tsd-panel-group tsd-index-group">
 <section class="tsd-panel tsd-index-panel">
 <details class="tsd-index-content tsd-accordion" open><summary class="tsd-accordion-summary tsd-index-summary"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" aria-hidden="true"><use href="../assets/icons.svg#icon-chevronDown"></use></svg>
@@ -31,15 +34,16 @@
 <section class="tsd-panel tsd-member">
 <h3 class="tsd-anchor-link" id="events"><code class="tsd-tag">Optional</code><span>events</span><a href="#events" aria-label="Permalink" class="tsd-anchor-icon"><svg viewBox="0 0 24 24" aria-hidden="true"><use href="../assets/icons.svg#icon-anchor"></use></svg></a></h3>
 <div class="tsd-signature"><span class="tsd-kind-property">events</span><span class="tsd-signature-symbol">?:</span> <a href="../types/GuildQueueEvent.html" class="tsd-signature-type tsd-kind-type-alias">GuildQueueEvent</a><span class="tsd-signature-symbol">[]</span> <span class="tsd-signature-symbol">|</span> <span class="tsd-signature-type">&quot;all&quot;</span></div>
-<div class="tsd-comment tsd-typography"><p>Events your commands can listen to, or <code>&quot;all&quot;</code> for every supported one.
-<code>Error</code> and <code>PlayerError</code> are always listened to, so you never need to add them.</p>
+<div class="tsd-comment tsd-typography"><p>The events your commands can listen to, or <code>&quot;all&quot;</code> for every supported event.
+<a href="../variables/GuildQueueEvent.html#error" class="tsd-kind-property">GuildQueueEvent.Error</a> and <a href="../variables/GuildQueueEvent.html#playererror" class="tsd-kind-property">GuildQueueEvent.PlayerError</a> are always listened to,
+so you never need to add them.</p>
 </div><aside class="tsd-sources">
 <ul>
-<li>Defined in src/structures/ForgeMusic.ts:38</li></ul></aside></section>
+<li>Defined in <a href="https://github.com/tryforge/ForgeMusic/blob/dev/src/structures/ForgeMusic.ts#L43">src/structures/ForgeMusic.ts:43</a></li></ul></aside></section>
 <section class="tsd-panel tsd-member">
 <h3 class="tsd-anchor-link" id="extractors"><code class="tsd-tag">Optional</code><span>extractors</span><a href="#extractors" aria-label="Permalink" class="tsd-anchor-icon"><svg viewBox="0 0 24 24" aria-hidden="true"><use href="../assets/icons.svg#icon-anchor"></use></svg></a></h3>
 <div class="tsd-signature"><span class="tsd-kind-property">extractors</span><span class="tsd-signature-symbol">?:</span> <a href="../types/ExtractorEntry.html" class="tsd-signature-type tsd-kind-type-alias">ExtractorEntry</a><span class="tsd-signature-symbol">[]</span></div>
-<div class="tsd-comment tsd-typography"><p>Extractors (audio providers) to register when the extension starts.</p>
+<div class="tsd-comment tsd-typography"><p>The extractors (audio providers) to register when the extension starts.</p>
 </div>
 <div class="tsd-comment tsd-typography">
 <div class="tsd-tag-example">
@@ -48,21 +52,21 @@
 
 </div></div><aside class="tsd-sources">
 <ul>
-<li>Defined in src/structures/ForgeMusic.ts:43</li></ul></aside></section>
+<li>Defined in <a href="https://github.com/tryforge/ForgeMusic/blob/dev/src/structures/ForgeMusic.ts#L51">src/structures/ForgeMusic.ts:51</a></li></ul></aside></section>
 <section class="tsd-panel tsd-member">
 <h3 class="tsd-anchor-link" id="playeroptions"><code class="tsd-tag">Optional</code><span>player<wbr/>Options</span><a href="#playeroptions" aria-label="Permalink" class="tsd-anchor-icon"><svg viewBox="0 0 24 24" aria-hidden="true"><use href="../assets/icons.svg#icon-anchor"></use></svg></a></h3>
 <div class="tsd-signature"><span class="tsd-kind-property">playerOptions</span><span class="tsd-signature-symbol">?:</span> <span class="tsd-signature-type">PlayerInitOptions</span></div>
-<div class="tsd-comment tsd-typography"><p>Options passed straight to the discord-player <code>Player</code>.</p>
+<div class="tsd-comment tsd-typography"><p>The options passed straight to the Player.</p>
 </div><aside class="tsd-sources">
 <ul>
-<li>Defined in src/structures/ForgeMusic.ts:51</li></ul></aside></section>
+<li>Defined in <a href="https://github.com/tryforge/ForgeMusic/blob/dev/src/structures/ForgeMusic.ts#L61">src/structures/ForgeMusic.ts:61</a></li></ul></aside></section>
 <section class="tsd-panel tsd-member">
 <h3 class="tsd-anchor-link" id="queueoptions"><code class="tsd-tag">Optional</code><span>queue<wbr/>Options</span><a href="#queueoptions" aria-label="Permalink" class="tsd-anchor-icon"><svg viewBox="0 0 24 24" aria-hidden="true"><use href="../assets/icons.svg#icon-anchor"></use></svg></a></h3>
 <div class="tsd-signature"><span class="tsd-kind-property">queueOptions</span><span class="tsd-signature-symbol">?:</span> <span class="tsd-signature-type">Omit</span><span class="tsd-signature-symbol">&lt;</span><span class="tsd-signature-type">GuildNodeCreateOptions</span><span class="tsd-signature-symbol">&lt;</span><a href="QueueMetadata.html" class="tsd-signature-type tsd-kind-interface">QueueMetadata</a><span class="tsd-signature-symbol">&gt;</span><span class="tsd-signature-symbol">,</span> <span class="tsd-signature-type">&quot;metadata&quot;</span><span class="tsd-signature-symbol">&gt;</span></div>
-<div class="tsd-comment tsd-typography"><p>Options applied to every queue created by <code>$playTrack</code> and <code>$searchTrack</code>.</p>
+<div class="tsd-comment tsd-typography"><p>The options applied to every queue created by <code>$playTrack</code> and <code>$searchTrack</code>.</p>
 </div><aside class="tsd-sources">
 <ul>
-<li>Defined in src/structures/ForgeMusic.ts:47</li></ul></aside></section></section></details></div>
+<li>Defined in <a href="https://github.com/tryforge/ForgeMusic/blob/dev/src/structures/ForgeMusic.ts#L56">src/structures/ForgeMusic.ts:56</a></li></ul></aside></section></section></details></div>
 <div class="col-sidebar">
 <div class="page-menu">
 <div class="tsd-navigation settings">

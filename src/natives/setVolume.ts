@@ -8,7 +8,7 @@ import { ArgType, NativeFunction } from "@tryforge/forgescript"
 export default new NativeFunction({
     name: "$setVolume",
     version: "1.0.0",
-    description: "Sets the volume of current queue, returns bool",
+    description: "Sets the volume of a queue, returns bool",
     brackets: true,
     unwrap: true,
     args: [
