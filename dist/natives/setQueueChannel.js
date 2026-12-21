@@ -29,7 +29,8 @@ exports.default = new forgescript_1.NativeFunction({
         },
     ],
     execute(ctx, [guild, channel]) {
-        ctx.client.music.getQueue(guild)?.setMetadata({ text: channel });
+        const queue = ctx.client.music.getQueue(guild);
+        queue?.setMetadata({ ...queue.metadata, text: channel });
         return this.success();
     },
 });

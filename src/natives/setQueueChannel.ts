@@ -30,7 +30,8 @@ export default new NativeFunction({
         },
     ],
     execute(ctx, [guild, channel]) {
-        ctx.client.music.getQueue(guild)?.setMetadata({ text: channel as GuildTextBasedChannel })
+        const queue = ctx.client.music.getQueue(guild)
+        queue?.setMetadata({ ...queue.metadata, text: channel as GuildTextBasedChannel })
         return this.success()
     },
 })

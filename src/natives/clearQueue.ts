@@ -21,7 +21,7 @@ export default new NativeFunction({
         },
     ],
     execute(ctx, [guild]) {
-        ctx.client.music.getQueue(guild ?? ctx.guild)?.clear()
+        ctx.client.music.getQueue(guild ?? ctx.guild)?.tracks.clear()
         return this.success()
     },
 })
