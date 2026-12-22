@@ -13,6 +13,8 @@ exports.default = new MusicEventHandler_1.MusicEventHandler({
     description: "Emitted when the queue encounters an error",
     async listener(queue, error) {
         const commands = this.music.commands.get("error");
+        if (!commands.length)
+            return forgescript_1.Logger.error("[ForgeMusic]", error);
         for (const command of commands) {
             const ctx = new Context_1.Context({
                 obj: {

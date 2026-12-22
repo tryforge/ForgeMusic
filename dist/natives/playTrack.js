@@ -58,6 +58,7 @@ exports.default = new forgescript_1.NativeFunction({
                 searchEngine: (engine || undefined),
                 fallbackSearchEngine: fallbackEngine || undefined,
                 blockExtractors: blocked.length ? blocked : undefined,
+                connectionOptions: { daveEncryption: false },
                 requestedBy: ctx.user ?? undefined,
             });
             return this.success(true);

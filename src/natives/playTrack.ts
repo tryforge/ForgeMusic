@@ -60,6 +60,7 @@ export default new NativeFunction({
                 searchEngine: (engine || undefined) as SearchQueryType | `ext:${string}` | undefined,
                 fallbackSearchEngine: fallbackEngine || undefined,
                 blockExtractors: blocked.length ? blocked : undefined,
+                connectionOptions: { daveEncryption: false },
                 requestedBy: ctx.user ?? undefined,
             })
             return this.success(true)

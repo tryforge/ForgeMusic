@@ -3,7 +3,7 @@
 * Copyright © 2026 BotForge
 */
 
-import { Interpreter } from "@tryforge/forgescript"
+import { Interpreter, Logger } from "@tryforge/forgescript"
 import { MusicEventHandler } from "../handlers/MusicEventHandler"
 import { Context } from "../structures/Context"
 
@@ -13,6 +13,7 @@ export default new MusicEventHandler({
     description: "Emitted when the queue encounters an error",
     async listener(queue, error) {
         const commands = this.music.commands.get("error")
+        if (!commands.length) return Logger.error("[ForgeMusic]", error)
 
         for (const command of commands) {
             const ctx = new Context({

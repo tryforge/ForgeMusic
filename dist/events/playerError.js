@@ -13,6 +13,8 @@ exports.default = new MusicEventHandler_1.MusicEventHandler({
     description: "Emitted when the audio player errors while streaming an audio track",
     async listener(queue, error, track) {
         const commands = this.music.commands.get("playerError");
+        if (!commands.length)
+            return forgescript_1.Logger.error("[ForgeMusic]", `Failed to play "${track.title}":`, error);
         for (const command of commands) {
             const ctx = new Context_1.Context({
                 obj: {

@@ -3,7 +3,7 @@
 * Copyright © 2026 BotForge
 */
 
-import { Interpreter } from "@tryforge/forgescript"
+import { Interpreter, Logger } from "@tryforge/forgescript"
 import { MusicEventHandler } from "../handlers/MusicEventHandler"
 import { Context } from "../structures/Context"
 
@@ -13,6 +13,8 @@ export default new MusicEventHandler({
     description: "Emitted when the audio player errors while streaming an audio track",
     async listener(queue, error, track) {
         const commands = this.music.commands.get("playerError")
+        if (!commands.length)
+            return Logger.error("[ForgeMusic]", `Failed to play "${track.title}":`, error)
 
         for (const command of commands) {
             const ctx = new Context({
