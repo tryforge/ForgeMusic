@@ -1,13 +1,25 @@
 import { Context as BaseContext, IContextCache, IRunnable, IStates, Sendable } from "@tryforge/forgescript";
-import { GuildQueue, Track, type BiquadFilters, type QueueFilters } from "discord-player";
-import type { CommonResamplerFilterPreset, CompressorParameters, DSPFilter, EqualizerBand, ReverbParameters } from "../types";
+import { GuildQueue, Track, type BiquadFilters, type GuildQueueEvents, type PCMFilters, type PlayerTriggeredReason, type QueueFilters, type TrackSkipReason } from "discord-player";
+import type { QueueMetadata } from "../handlers";
 export type ExtendedSendable = Sendable | GuildQueue | Track;
 export interface IExtendedStates extends IStates {
-    filters: BiquadFilters | CommonResamplerFilterPreset | ReverbParameters | CompressorParameters | EqualizerBand[] | DSPFilter[] | (keyof QueueFilters)[];
+    filters: BiquadFilters | Parameters<GuildQueueEvents["sampleRateFilterUpdate"]>[1] | PCMFilters[] | (keyof QueueFilters)[];
+    reverb: Parameters<GuildQueueEvents["reverbUpdate"]>[1];
+    compressor: Parameters<GuildQueueEvents["compressorUpdate"]>[1];
+    equalizer: Parameters<GuildQueueEvents["equalizerUpdate"]>[1];
     volume: number;
-    rate: number;
+    sampleRate: number;
 }
-export type ExtendedStates = {
+export interface IEventData {
+    seek?: Parameters<GuildQueueEvents["playerSeek"]>[1];
+    skip?: {
+        reason: TrackSkipReason;
+        description: string;
+    };
+    trigger?: PlayerTriggeredReason;
+    tracks?: Track[];
+}
+export type ExtendedStates = IEventData & {
     [K in keyof IExtendedStates]?: {
         old?: IExtendedStates[K] | null;
         new?: IExtendedStates[K] | null;
@@ -18,7 +30,7 @@ export interface IExtendedRunnable extends IRunnable {
     states?: ExtendedStates;
 }
 export interface IExtendedContextCache extends IContextCache {
-    queue: GuildQueue | null;
+    queue: GuildQueue<QueueMetadata> | null;
     track: Track | null;
 }
 export declare class Context extends BaseContext {
@@ -27,8 +39,7 @@ export declare class Context extends BaseContext {
     constructor(runtime: IExtendedRunnable);
     get obj(): ExtendedSendable;
     get extendedStates(): ExtendedStates | undefined;
-    get queue(): GuildQueue<any> | null;
+    get queue(): GuildQueue<QueueMetadata> | null;
     get track(): Track<any> | null;
-    get noop(): (...args: any[]) => void;
 }
 //# sourceMappingURL=Context.d.ts.map

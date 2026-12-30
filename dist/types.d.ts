@@ -35,24 +35,27 @@ export declare enum FFMPEGFilter {
     Earrape = "earrape",
     Silenceremove = "silenceremove"
 }
-export type CommonResamplerFilterPreset = "vaporwave" | "nightcore";
-export type DSPFilter = "8D" | "Tremolo" | "Vibrato";
-export type EqualizerBand = {
-    band: number;
-    gain: number;
-};
-export type ReverbParameters = {
-    roomSize: number;
-    damping: number;
-    wetLevel: number;
-    dryLevel: number;
-};
-export type CompressorParameters = {
-    threshold: number;
-    ratio: number;
-    attack: number;
-    release: number;
-    makeupGain: number;
-    kneeWidth: number;
-};
+export declare enum EqualizerProperty {
+    band = "band",
+    gain = "gain"
+}
+export declare enum ReverbProperty {
+    roomSize = "roomSize",
+    damping = "damping",
+    wetLevel = "wetLevel",
+    dryLevel = "dryLevel"
+}
+export declare enum CompressorProperty {
+    threshold = "threshold",
+    ratio = "ratio",
+    attack = "attack",
+    release = "release",
+    makeupGain = "makeupGain",
+    kneeWidth = "kneeWidth"
+}
+export declare enum SeekProperty {
+    currentPosition = "currentPosition",
+    seekTarget = "seekTarget",
+    totalDuration = "totalDuration"
+}
 //# sourceMappingURL=types.d.ts.map

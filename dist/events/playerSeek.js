@@ -22,6 +22,7 @@ exports.default = new MusicEventHandler_1.MusicEventHandler({
                 },
                 client: this,
                 command,
+                states: { seek },
                 data: command.compiled.code,
             });
             forgescript_1.Interpreter.run(ctx);

@@ -41,24 +41,29 @@ export enum FFMPEGFilter {
     Silenceremove = "silenceremove",
 }
 
-export type CommonResamplerFilterPreset = "vaporwave" | "nightcore"
-
-export type DSPFilter = "8D" | "Tremolo" | "Vibrato"
-
-export type EqualizerBand = { band: number, gain: number }
-
-export type ReverbParameters = {
-    roomSize: number
-    damping: number
-    wetLevel: number
-    dryLevel: number
+export enum EqualizerProperty {
+    band = "band",
+    gain = "gain"
 }
 
-export type CompressorParameters = {
-    threshold: number
-    ratio: number
-    attack: number
-    release: number
-    makeupGain: number
-    kneeWidth: number
+export enum ReverbProperty {
+    roomSize = "roomSize",
+    damping = "damping",
+    wetLevel = "wetLevel",
+    dryLevel = "dryLevel"
+}
+
+export enum CompressorProperty {
+    threshold = "threshold",
+    ratio = "ratio",
+    attack = "attack",
+    release = "release",
+    makeupGain = "makeupGain",
+    kneeWidth = "kneeWidth"
+}
+
+export enum SeekProperty {
+    currentPosition = "currentPosition",
+    seekTarget = "seekTarget",
+    totalDuration = "totalDuration"
 }

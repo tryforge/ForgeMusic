@@ -23,6 +23,7 @@ export default new MusicEventHandler({
                 },
                 client: this,
                 command,
+                states: { seek },
                 data: command.compiled.code,
             })
 

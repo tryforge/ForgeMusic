@@ -23,7 +23,7 @@ exports.default = new MusicEventHandler_1.MusicEventHandler({
                 client: this,
                 command,
                 states: {
-                    rate: {
+                    sampleRate: {
                         new: newRate,
                         old: oldRate
                     }

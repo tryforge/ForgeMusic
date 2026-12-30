@@ -3,8 +3,8 @@
 * Copyright © 2026 BotForge
 */
 
-import { EventManager, ForgeClient, ForgeExtension, Logger } from "@tryforge/forgescript"
-import type { GuildResolvable, GuildTextBasedChannel } from "discord.js"
+import { Context, EventManager, ForgeClient, ForgeExtension, Logger } from "@tryforge/forgescript"
+import { Guild, type GuildTextBasedChannel } from "discord.js"
 import {
     GuildQueueEvent,
     Player,
@@ -163,10 +163,21 @@ export class ForgeMusic extends ForgeExtension {
 
     /**
      * Returns the queue instance of a guild.
-     * @param guild The guild to pull queue from.
+     * @param source The guild to pull queue from, or the context running the code.
      */
-    public getQueue(guild?: GuildResolvable | null) {
+    public getQueue(source?: Guild | Context | null): GuildQueue<QueueMetadata> | null {
+        if (source instanceof Context && source.queue) return source.queue
+        const guild = source instanceof Guild ? source : source?.guild
         return guild ? (this.player.nodes.get<QueueMetadata>(guild) ?? null) : null
+    }
+
+    /**
+     * Returns the current track of a guild queue.
+     * @param source The guild to pull current track from, or the context running the code.
+     */
+    public getTrack(source?: Guild | Context | null): Track | null {
+        if (source instanceof Context && source.track) return source.track
+        return this.getQueue(source)?.currentTrack ?? null
     }
 
     /**
@@ -194,9 +205,8 @@ export class ForgeMusic extends ForgeExtension {
 
 declare module "@tryforge/forgescript" {
     interface Context {
-        noop: (...args: any[]) => void
         extendedStates?: ExtendedStates
-        queue: GuildQueue | null
+        queue: GuildQueue<QueueMetadata> | null
         track: Track | null
     }
     interface ForgeClient {

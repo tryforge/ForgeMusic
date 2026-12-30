@@ -24,7 +24,7 @@ export default new MusicEventHandler({
                 client: this,
                 command,
                 states: {
-                    filters: {
+                    equalizer: {
                         new: newFilters,
                         old: oldFilters
                     }

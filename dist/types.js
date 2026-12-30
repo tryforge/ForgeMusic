@@ -4,7 +4,7 @@
 * Copyright © 2026 BotForge
 */
 Object.defineProperty(exports, "__esModule", { value: true });
-exports.FFMPEGFilter = void 0;
+exports.SeekProperty = exports.CompressorProperty = exports.ReverbProperty = exports.EqualizerProperty = exports.FFMPEGFilter = void 0;
 var FFMPEGFilter;
 (function (FFMPEGFilter) {
     FFMPEGFilter["Bassboost"] = "bassboost";
@@ -43,4 +43,31 @@ var FFMPEGFilter;
     FFMPEGFilter["Earrape"] = "earrape";
     FFMPEGFilter["Silenceremove"] = "silenceremove";
 })(FFMPEGFilter || (exports.FFMPEGFilter = FFMPEGFilter = {}));
+var EqualizerProperty;
+(function (EqualizerProperty) {
+    EqualizerProperty["band"] = "band";
+    EqualizerProperty["gain"] = "gain";
+})(EqualizerProperty || (exports.EqualizerProperty = EqualizerProperty = {}));
+var ReverbProperty;
+(function (ReverbProperty) {
+    ReverbProperty["roomSize"] = "roomSize";
+    ReverbProperty["damping"] = "damping";
+    ReverbProperty["wetLevel"] = "wetLevel";
+    ReverbProperty["dryLevel"] = "dryLevel";
+})(ReverbProperty || (exports.ReverbProperty = ReverbProperty = {}));
+var CompressorProperty;
+(function (CompressorProperty) {
+    CompressorProperty["threshold"] = "threshold";
+    CompressorProperty["ratio"] = "ratio";
+    CompressorProperty["attack"] = "attack";
+    CompressorProperty["release"] = "release";
+    CompressorProperty["makeupGain"] = "makeupGain";
+    CompressorProperty["kneeWidth"] = "kneeWidth";
+})(CompressorProperty || (exports.CompressorProperty = CompressorProperty = {}));
+var SeekProperty;
+(function (SeekProperty) {
+    SeekProperty["currentPosition"] = "currentPosition";
+    SeekProperty["seekTarget"] = "seekTarget";
+    SeekProperty["totalDuration"] = "totalDuration";
+})(SeekProperty || (exports.SeekProperty = SeekProperty = {}));
 //# sourceMappingURL=types.js.map

@@ -1,5 +1,5 @@
-import { ForgeClient, ForgeExtension } from "@tryforge/forgescript";
-import type { GuildResolvable, GuildTextBasedChannel } from "discord.js";
+import { Context, ForgeClient, ForgeExtension } from "@tryforge/forgescript";
+import { Guild, type GuildTextBasedChannel } from "discord.js";
 import { GuildQueueEvent, Player, type BaseExtractor, type GuildNodeCreateOptions, type GuildQueue, type PlayerInitOptions, type Track } from "discord-player";
 import type { ExtendedStates } from "../structures";
 import type { QueueMetadata } from "../handlers";
@@ -88,9 +88,14 @@ export declare class ForgeMusic extends ForgeExtension {
     addExtractors(...entries: ExtractorEntry[]): Promise<void>;
     /**
      * Returns the queue instance of a guild.
-     * @param guild The guild to pull queue from.
+     * @param source The guild to pull queue from, or the context running the code.
      */
-    getQueue(guild?: GuildResolvable | null): GuildQueue<QueueMetadata> | null;
+    getQueue(source?: Guild | Context | null): GuildQueue<QueueMetadata> | null;
+    /**
+     * Returns the current track of a guild queue.
+     * @param source The guild to pull current track from, or the context running the code.
+     */
+    getTrack(source?: Guild | Context | null): Track | null;
     /**
      * Returns the options used when creating a queue for a text channel.
      * @param channel The text channel to include.
@@ -107,9 +112,8 @@ export declare class ForgeMusic extends ForgeExtension {
 }
 declare module "@tryforge/forgescript" {
     interface Context {
-        noop: (...args: any[]) => void;
         extendedStates?: ExtendedStates;
-        queue: GuildQueue | null;
+        queue: GuildQueue<QueueMetadata> | null;
         track: Track | null;
     }
     interface ForgeClient {

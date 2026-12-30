@@ -24,7 +24,12 @@ export default new MusicEventHandler({
                 },
                 client: this,
                 command,
-                environment: { reason, description },
+                states: {
+                    skip: {
+                        reason,
+                        description
+                    }
+                },
                 data: command.compiled.code,
             })
 

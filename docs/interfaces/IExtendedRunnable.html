@@ -11,14 +11,14 @@
 <li><a href="" aria-current="page">IExtendedRunnable</a></li></ul>
 <h1>Interface IExtendedRunnable</h1></div>
 <div class="tsd-signature"><span class="tsd-signature-keyword">interface</span> <span class="tsd-kind-interface">IExtendedRunnable</span> <span class="tsd-signature-symbol">{</span><br/>    <a class="tsd-kind-property" href="#allowtoplevelreturn">allowTopLevelReturn</a><span class="tsd-signature-symbol">?:</span> <span class="tsd-signature-type">boolean</span><span class="tsd-signature-symbol">;</span><br/>    <a class="tsd-kind-property" href="#args">args</a><span class="tsd-signature-symbol">?:</span> <span class="tsd-signature-type">string</span><span class="tsd-signature-symbol">[]</span><span class="tsd-signature-symbol">;</span><br/>    <a class="tsd-kind-property" href="#client">client</a><span class="tsd-signature-symbol">:</span> <span class="tsd-signature-type">ForgeClient</span><span class="tsd-signature-symbol">;</span><br/>    <a class="tsd-kind-property" href="#command">command</a><span class="tsd-signature-symbol">:</span> <span class="tsd-signature-type">BaseCommand</span><span class="tsd-signature-symbol">&lt;</span><span class="tsd-signature-type">unknown</span><span class="tsd-signature-symbol">&gt;</span> <span class="tsd-signature-symbol">|</span> <span class="tsd-signature-type">null</span><span class="tsd-signature-symbol">;</span><br/>    <a class="tsd-kind-property" href="#container">container</a><span class="tsd-signature-symbol">?:</span> <span class="tsd-signature-type">Container</span><span class="tsd-signature-symbol">;</span><br/>    <a class="tsd-kind-property" href="#data">data</a><span class="tsd-signature-symbol">:</span> <span class="tsd-signature-type">IExtendedCompilationResult</span><span class="tsd-signature-symbol">;</span><br/>    <a class="tsd-kind-property" href="#disableconsoleerrors">disableConsoleErrors</a><span class="tsd-signature-symbol">?:</span> <span class="tsd-signature-type">boolean</span><span class="tsd-signature-symbol">;</span><br/>    <a class="tsd-kind-property" href="#donotsend">doNotSend</a><span class="tsd-signature-symbol">?:</span> <span class="tsd-signature-type">boolean</span><span class="tsd-signature-symbol">;</span><br/>    <a class="tsd-kind-property" href="#environment">environment</a><span class="tsd-signature-symbol">?:</span> <span class="tsd-signature-type">Record</span><span class="tsd-signature-symbol">&lt;</span><span class="tsd-signature-type">string</span><span class="tsd-signature-symbol">,</span> <span class="tsd-signature-type">unknown</span><span class="tsd-signature-symbol">&gt;</span><span class="tsd-signature-symbol">;</span><br/>    <a class="tsd-kind-property" href="#errorcode">errorCode</a><span class="tsd-signature-symbol">?:</span> <span class="tsd-signature-symbol">(</span><span class="tsd-kind-parameter">ctx</span><span class="tsd-signature-symbol">:</span> <span class="tsd-signature-type">Context</span><span class="tsd-signature-symbol">,</span> <span class="tsd-kind-parameter">error</span><span class="tsd-signature-symbol">:</span> <span class="tsd-signature-type">string</span><span class="tsd-signature-symbol">)</span> <span class="tsd-signature-symbol">=&gt;</span> <span class="tsd-signature-type">Promise</span><span class="tsd-signature-symbol">&lt;</span><span class="tsd-signature-type">Return</span><span class="tsd-signature-symbol">&lt;</span><span class="tsd-signature-type">ReturnType</span><span class="tsd-signature-symbol">&gt;</span><span class="tsd-signature-symbol">&gt;</span><span class="tsd-signature-symbol">;</span><br/>    <a class="tsd-kind-property" href="#extras">extras</a><span class="tsd-signature-symbol">?:</span> <span class="tsd-signature-type">unknown</span><span class="tsd-signature-symbol">;</span><br/>    <a class="tsd-kind-property" href="#keywords">keywords</a><span class="tsd-signature-symbol">?:</span> <span class="tsd-signature-type">Record</span><span class="tsd-signature-symbol">&lt;</span><span class="tsd-signature-type">string</span><span class="tsd-signature-symbol">,</span> <span class="tsd-signature-type">unknown</span><span class="tsd-signature-symbol">&gt;</span><span class="tsd-signature-symbol">;</span><br/>    <a class="tsd-kind-property" href="#localfunctions">localFunctions</a><span class="tsd-signature-symbol">?:</span> <span class="tsd-signature-type">Record</span><span class="tsd-signature-symbol">&lt;</span><span class="tsd-signature-type">string</span><span class="tsd-signature-symbol">,</span> <span class="tsd-signature-type">ILocalFunctionData</span><span class="tsd-signature-symbol">&gt;</span><span class="tsd-signature-symbol">;</span><br/>    <a class="tsd-kind-property" href="#obj">obj</a><span class="tsd-signature-symbol">:</span> <a href="../types/ExtendedSendable.html" class="tsd-signature-type tsd-kind-type-alias">ExtendedSendable</a><span class="tsd-signature-symbol">;</span><br/>    <a class="tsd-kind-property" href="#redirecterrorstoconsole">redirectErrorsToConsole</a><span class="tsd-signature-symbol">?:</span> <span class="tsd-signature-type">boolean</span><span class="tsd-signature-symbol">;</span><br/>    <a class="tsd-kind-property" href="#states">states</a><span class="tsd-signature-symbol">?:</span> <a href="../types/ExtendedStates.html" class="tsd-signature-type tsd-kind-type-alias">ExtendedStates</a><span class="tsd-signature-symbol">;</span><br/><span class="tsd-signature-symbol">}</span></div>
-<section class="tsd-panel tsd-hierarchy" data-refl="146">
+<section class="tsd-panel tsd-hierarchy" data-refl="158">
 <h4>Hierarchy</h4>
 <ul class="tsd-hierarchy">
 <li class="tsd-hierarchy-item"><span class="tsd-signature-type">IRunnable</span>
 <ul class="tsd-hierarchy">
 <li class="tsd-hierarchy-item"><span class="tsd-hierarchy-target">IExtendedRunnable</span></li></ul></li></ul></section><aside class="tsd-sources">
 <ul>
-<li>Defined in <a href="https://github.com/tryforge/ForgeMusic/blob/dev/src/structures/Context.ts#L39">src/structures/Context.ts:39</a></li></ul></aside>
+<li>Defined in <a href="https://github.com/tryforge/ForgeMusic/blob/dev/src/structures/Context.ts#L48">src/structures/Context.ts:48</a></li></ul></aside>
 <section class="tsd-panel-group tsd-index-group">
 <section class="tsd-panel tsd-index-panel">
 <details class="tsd-index-content tsd-accordion" open><summary class="tsd-accordion-summary tsd-index-summary"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" aria-hidden="true"><use href="../assets/icons.svg#icon-chevronDown"></use></svg>
@@ -51,7 +51,7 @@
 <div class="tsd-signature"><span class="tsd-kind-property">allowTopLevelReturn</span><span class="tsd-signature-symbol">?:</span> <span class="tsd-signature-type">boolean</span></div><aside class="tsd-sources">
 <p>Inherited from IRunnable.allowTopLevelReturn</p>
 <ul>
-<li>Defined in node_modules/@tryforge/forgescript/dist/core/Interpreter.d.ts:45</li></ul></aside></section>
+<li>Defined in node_modules/@tryforge/forgescript/dist/core/Interpreter.d.ts:46</li></ul></aside></section>
 <section class="tsd-panel tsd-member tsd-is-inherited tsd-is-external">
 <h3 class="tsd-anchor-link" id="args"><code class="tsd-tag">Optional</code><span>args</span><a href="#args" aria-label="Permalink" class="tsd-anchor-icon"><svg viewBox="0 0 24 24" aria-hidden="true"><use href="../assets/icons.svg#icon-anchor"></use></svg></a></h3>
 <div class="tsd-signature"><span class="tsd-kind-property">args</span><span class="tsd-signature-symbol">?:</span> <span class="tsd-signature-type">string</span><span class="tsd-signature-symbol">[]</span></div>
@@ -59,7 +59,7 @@
 </div><aside class="tsd-sources">
 <p>Inherited from IRunnable.args</p>
 <ul>
-<li>Defined in node_modules/@tryforge/forgescript/dist/core/Interpreter.d.ts:93</li></ul></aside></section>
+<li>Defined in node_modules/@tryforge/forgescript/dist/core/Interpreter.d.ts:94</li></ul></aside></section>
 <section class="tsd-panel tsd-member tsd-is-inherited tsd-is-external">
 <h3 class="tsd-anchor-link" id="client"><span>client</span><a href="#client" aria-label="Permalink" class="tsd-anchor-icon"><svg viewBox="0 0 24 24" aria-hidden="true"><use href="../assets/icons.svg#icon-anchor"></use></svg></a></h3>
 <div class="tsd-signature"><span class="tsd-kind-property">client</span><span class="tsd-signature-symbol">:</span> <span class="tsd-signature-type">ForgeClient</span></div>
@@ -67,7 +67,7 @@
 </div><aside class="tsd-sources">
 <p>Inherited from IRunnable.client</p>
 <ul>
-<li>Defined in node_modules/@tryforge/forgescript/dist/core/Interpreter.d.ts:40</li></ul></aside></section>
+<li>Defined in node_modules/@tryforge/forgescript/dist/core/Interpreter.d.ts:41</li></ul></aside></section>
 <section class="tsd-panel tsd-member tsd-is-inherited tsd-is-external">
 <h3 class="tsd-anchor-link" id="command"><span>command</span><a href="#command" aria-label="Permalink" class="tsd-anchor-icon"><svg viewBox="0 0 24 24" aria-hidden="true"><use href="../assets/icons.svg#icon-anchor"></use></svg></a></h3>
 <div class="tsd-signature"><span class="tsd-kind-property">command</span><span class="tsd-signature-symbol">:</span> <span class="tsd-signature-type">BaseCommand</span><span class="tsd-signature-symbol">&lt;</span><span class="tsd-signature-type">unknown</span><span class="tsd-signature-symbol">&gt;</span> <span class="tsd-signature-symbol">|</span> <span class="tsd-signature-type">null</span></div>
@@ -75,7 +75,7 @@
 </div><aside class="tsd-sources">
 <p>Inherited from IRunnable.command</p>
 <ul>
-<li>Defined in node_modules/@tryforge/forgescript/dist/core/Interpreter.d.ts:53</li></ul></aside></section>
+<li>Defined in node_modules/@tryforge/forgescript/dist/core/Interpreter.d.ts:54</li></ul></aside></section>
 <section class="tsd-panel tsd-member tsd-is-inherited tsd-is-external">
 <h3 class="tsd-anchor-link" id="container"><code class="tsd-tag">Optional</code><span>container</span><a href="#container" aria-label="Permalink" class="tsd-anchor-icon"><svg viewBox="0 0 24 24" aria-hidden="true"><use href="../assets/icons.svg#icon-anchor"></use></svg></a></h3>
 <div class="tsd-signature"><span class="tsd-kind-property">container</span><span class="tsd-signature-symbol">?:</span> <span class="tsd-signature-type">Container</span></div>
@@ -83,7 +83,7 @@
 </div><aside class="tsd-sources">
 <p>Inherited from IRunnable.container</p>
 <ul>
-<li>Defined in node_modules/@tryforge/forgescript/dist/core/Interpreter.d.ts:97</li></ul></aside></section>
+<li>Defined in node_modules/@tryforge/forgescript/dist/core/Interpreter.d.ts:98</li></ul></aside></section>
 <section class="tsd-panel tsd-member tsd-is-inherited tsd-is-external">
 <h3 class="tsd-anchor-link" id="data"><span>data</span><a href="#data" aria-label="Permalink" class="tsd-anchor-icon"><svg viewBox="0 0 24 24" aria-hidden="true"><use href="../assets/icons.svg#icon-anchor"></use></svg></a></h3>
 <div class="tsd-signature"><span class="tsd-kind-property">data</span><span class="tsd-signature-symbol">:</span> <span class="tsd-signature-type">IExtendedCompilationResult</span></div>
@@ -91,7 +91,7 @@
 </div><aside class="tsd-sources">
 <p>Inherited from IRunnable.data</p>
 <ul>
-<li>Defined in node_modules/@tryforge/forgescript/dist/core/Interpreter.d.ts:44</li></ul></aside></section>
+<li>Defined in node_modules/@tryforge/forgescript/dist/core/Interpreter.d.ts:45</li></ul></aside></section>
 <section class="tsd-panel tsd-member tsd-is-inherited tsd-is-external">
 <h3 class="tsd-anchor-link" id="disableconsoleerrors"><code class="tsd-tag">Optional</code><span>disable<wbr/>Console<wbr/>Errors</span><a href="#disableconsoleerrors" aria-label="Permalink" class="tsd-anchor-icon"><svg viewBox="0 0 24 24" aria-hidden="true"><use href="../assets/icons.svg#icon-anchor"></use></svg></a></h3>
 <div class="tsd-signature"><span class="tsd-kind-property">disableConsoleErrors</span><span class="tsd-signature-symbol">?:</span> <span class="tsd-signature-type">boolean</span></div>
@@ -99,7 +99,7 @@
 </div><aside class="tsd-sources">
 <p>Inherited from IRunnable.disableConsoleErrors</p>
 <ul>
-<li>Defined in node_modules/@tryforge/forgescript/dist/core/Interpreter.d.ts:61</li></ul></aside></section>
+<li>Defined in node_modules/@tryforge/forgescript/dist/core/Interpreter.d.ts:62</li></ul></aside></section>
 <section class="tsd-panel tsd-member tsd-is-inherited tsd-is-external">
 <h3 class="tsd-anchor-link" id="donotsend"><code class="tsd-tag">Optional</code><span>do<wbr/>Not<wbr/>Send</span><a href="#donotsend" aria-label="Permalink" class="tsd-anchor-icon"><svg viewBox="0 0 24 24" aria-hidden="true"><use href="../assets/icons.svg#icon-anchor"></use></svg></a></h3>
 <div class="tsd-signature"><span class="tsd-kind-property">doNotSend</span><span class="tsd-signature-symbol">?:</span> <span class="tsd-signature-type">boolean</span></div>
@@ -107,7 +107,7 @@
 </div><aside class="tsd-sources">
 <p>Inherited from IRunnable.doNotSend</p>
 <ul>
-<li>Defined in node_modules/@tryforge/forgescript/dist/core/Interpreter.d.ts:57</li></ul></aside></section>
+<li>Defined in node_modules/@tryforge/forgescript/dist/core/Interpreter.d.ts:58</li></ul></aside></section>
 <section class="tsd-panel tsd-member tsd-is-inherited tsd-is-external">
 <h3 class="tsd-anchor-link" id="environment"><code class="tsd-tag">Optional</code><span>environment</span><a href="#environment" aria-label="Permalink" class="tsd-anchor-icon"><svg viewBox="0 0 24 24" aria-hidden="true"><use href="../assets/icons.svg#icon-anchor"></use></svg></a></h3>
 <div class="tsd-signature"><span class="tsd-kind-property">environment</span><span class="tsd-signature-symbol">?:</span> <span class="tsd-signature-type">Record</span><span class="tsd-signature-symbol">&lt;</span><span class="tsd-signature-type">string</span><span class="tsd-signature-symbol">,</span> <span class="tsd-signature-type">unknown</span><span class="tsd-signature-symbol">&gt;</span></div>
@@ -115,7 +115,7 @@
 </div><aside class="tsd-sources">
 <p>Inherited from IRunnable.environment</p>
 <ul>
-<li>Defined in node_modules/@tryforge/forgescript/dist/core/Interpreter.d.ts:85</li></ul></aside></section>
+<li>Defined in node_modules/@tryforge/forgescript/dist/core/Interpreter.d.ts:86</li></ul></aside></section>
 <section class="tsd-panel tsd-member tsd-is-inherited tsd-is-external">
 <h3 class="tsd-anchor-link" id="errorcode"><code class="tsd-tag">Optional</code><span>error<wbr/>Code</span><a href="#errorcode" aria-label="Permalink" class="tsd-anchor-icon"><svg viewBox="0 0 24 24" aria-hidden="true"><use href="../assets/icons.svg#icon-anchor"></use></svg></a></h3>
 <div class="tsd-signature"><span class="tsd-kind-property">errorCode</span><span class="tsd-signature-symbol">?:</span> <span class="tsd-signature-symbol">(</span><span class="tsd-kind-parameter">ctx</span><span class="tsd-signature-symbol">:</span> <span class="tsd-signature-type">Context</span><span class="tsd-signature-symbol">,</span> <span class="tsd-kind-parameter">error</span><span class="tsd-signature-symbol">:</span> <span class="tsd-signature-type">string</span><span class="tsd-signature-symbol">)</span> <span class="tsd-signature-symbol">=&gt;</span> <span class="tsd-signature-type">Promise</span><span class="tsd-signature-symbol">&lt;</span><span class="tsd-signature-type">Return</span><span class="tsd-signature-symbol">&lt;</span><span class="tsd-signature-type">ReturnType</span><span class="tsd-signature-symbol">&gt;</span><span class="tsd-signature-symbol">&gt;</span></div>
@@ -123,7 +123,7 @@
 </div><aside class="tsd-sources">
 <p>Inherited from IRunnable.errorCode</p>
 <ul>
-<li>Defined in node_modules/@tryforge/forgescript/dist/core/Interpreter.d.ts:73</li></ul></aside></section>
+<li>Defined in node_modules/@tryforge/forgescript/dist/core/Interpreter.d.ts:74</li></ul></aside></section>
 <section class="tsd-panel tsd-member tsd-is-inherited tsd-is-external">
 <h3 class="tsd-anchor-link" id="extras"><code class="tsd-tag">Optional</code><span>extras</span><a href="#extras" aria-label="Permalink" class="tsd-anchor-icon"><svg viewBox="0 0 24 24" aria-hidden="true"><use href="../assets/icons.svg#icon-anchor"></use></svg></a></h3>
 <div class="tsd-signature"><span class="tsd-kind-property">extras</span><span class="tsd-signature-symbol">?:</span> <span class="tsd-signature-type">unknown</span></div>
@@ -131,7 +131,7 @@
 </div><aside class="tsd-sources">
 <p>Inherited from IRunnable.extras</p>
 <ul>
-<li>Defined in node_modules/@tryforge/forgescript/dist/core/Interpreter.d.ts:65</li></ul></aside></section>
+<li>Defined in node_modules/@tryforge/forgescript/dist/core/Interpreter.d.ts:66</li></ul></aside></section>
 <section class="tsd-panel tsd-member tsd-is-inherited tsd-is-external">
 <h3 class="tsd-anchor-link" id="keywords"><code class="tsd-tag">Optional</code><span>keywords</span><a href="#keywords" aria-label="Permalink" class="tsd-anchor-icon"><svg viewBox="0 0 24 24" aria-hidden="true"><use href="../assets/icons.svg#icon-anchor"></use></svg></a></h3>
 <div class="tsd-signature"><span class="tsd-kind-property">keywords</span><span class="tsd-signature-symbol">?:</span> <span class="tsd-signature-type">Record</span><span class="tsd-signature-symbol">&lt;</span><span class="tsd-signature-type">string</span><span class="tsd-signature-symbol">,</span> <span class="tsd-signature-type">unknown</span><span class="tsd-signature-symbol">&gt;</span></div>
@@ -139,7 +139,7 @@
 </div><aside class="tsd-sources">
 <p>Inherited from IRunnable.keywords</p>
 <ul>
-<li>Defined in node_modules/@tryforge/forgescript/dist/core/Interpreter.d.ts:81</li></ul></aside></section>
+<li>Defined in node_modules/@tryforge/forgescript/dist/core/Interpreter.d.ts:82</li></ul></aside></section>
 <section class="tsd-panel tsd-member tsd-is-inherited tsd-is-external">
 <h3 class="tsd-anchor-link" id="localfunctions"><code class="tsd-tag">Optional</code><span>local<wbr/>Functions</span><a href="#localfunctions" aria-label="Permalink" class="tsd-anchor-icon"><svg viewBox="0 0 24 24" aria-hidden="true"><use href="../assets/icons.svg#icon-anchor"></use></svg></a></h3>
 <div class="tsd-signature"><span class="tsd-kind-property">localFunctions</span><span class="tsd-signature-symbol">?:</span> <span class="tsd-signature-type">Record</span><span class="tsd-signature-symbol">&lt;</span><span class="tsd-signature-type">string</span><span class="tsd-signature-symbol">,</span> <span class="tsd-signature-type">ILocalFunctionData</span><span class="tsd-signature-symbol">&gt;</span></div>
@@ -147,7 +147,7 @@
 </div><aside class="tsd-sources">
 <p>Inherited from IRunnable.localFunctions</p>
 <ul>
-<li>Defined in node_modules/@tryforge/forgescript/dist/core/Interpreter.d.ts:89</li></ul></aside></section>
+<li>Defined in node_modules/@tryforge/forgescript/dist/core/Interpreter.d.ts:90</li></ul></aside></section>
 <section class="tsd-panel tsd-member">
 <h3 class="tsd-anchor-link" id="obj"><span>obj</span><a href="#obj" aria-label="Permalink" class="tsd-anchor-icon"><svg viewBox="0 0 24 24" aria-hidden="true"><use href="../assets/icons.svg#icon-anchor"></use></svg></a></h3>
 <div class="tsd-signature"><span class="tsd-kind-property">obj</span><span class="tsd-signature-symbol">:</span> <a href="../types/ExtendedSendable.html" class="tsd-signature-type tsd-kind-type-alias">ExtendedSendable</a></div>
@@ -155,7 +155,7 @@
 </div><aside class="tsd-sources">
 <p>Overrides IRunnable.obj</p>
 <ul>
-<li>Defined in <a href="https://github.com/tryforge/ForgeMusic/blob/dev/src/structures/Context.ts#L40">src/structures/Context.ts:40</a></li></ul></aside></section>
+<li>Defined in <a href="https://github.com/tryforge/ForgeMusic/blob/dev/src/structures/Context.ts#L49">src/structures/Context.ts:49</a></li></ul></aside></section>
 <section class="tsd-panel tsd-member tsd-is-inherited tsd-is-external">
 <h3 class="tsd-anchor-link" id="redirecterrorstoconsole"><code class="tsd-tag">Optional</code><span>redirect<wbr/>Errors<wbr/>To<wbr/>Console</span><a href="#redirecterrorstoconsole" aria-label="Permalink" class="tsd-anchor-icon"><svg viewBox="0 0 24 24" aria-hidden="true"><use href="../assets/icons.svg#icon-anchor"></use></svg></a></h3>
 <div class="tsd-signature"><span class="tsd-kind-property">redirectErrorsToConsole</span><span class="tsd-signature-symbol">?:</span> <span class="tsd-signature-type">boolean</span></div>
@@ -163,7 +163,7 @@
 </div><aside class="tsd-sources">
 <p>Inherited from IRunnable.redirectErrorsToConsole</p>
 <ul>
-<li>Defined in node_modules/@tryforge/forgescript/dist/core/Interpreter.d.ts:69</li></ul></aside></section>
+<li>Defined in node_modules/@tryforge/forgescript/dist/core/Interpreter.d.ts:70</li></ul></aside></section>
 <section class="tsd-panel tsd-member">
 <h3 class="tsd-anchor-link" id="states"><code class="tsd-tag">Optional</code><span>states</span><a href="#states" aria-label="Permalink" class="tsd-anchor-icon"><svg viewBox="0 0 24 24" aria-hidden="true"><use href="../assets/icons.svg#icon-anchor"></use></svg></a></h3>
 <div class="tsd-signature"><span class="tsd-kind-property">states</span><span class="tsd-signature-symbol">?:</span> <a href="../types/ExtendedStates.html" class="tsd-signature-type tsd-kind-type-alias">ExtendedStates</a></div>
@@ -171,7 +171,7 @@
 </div><aside class="tsd-sources">
 <p>Overrides IRunnable.states</p>
 <ul>
-<li>Defined in <a href="https://github.com/tryforge/ForgeMusic/blob/dev/src/structures/Context.ts#L41">src/structures/Context.ts:41</a></li></ul></aside></section></section></details></div>
+<li>Defined in <a href="https://github.com/tryforge/ForgeMusic/blob/dev/src/structures/Context.ts#L50">src/structures/Context.ts:50</a></li></ul></aside></section></section></details></div>
 <div class="col-sidebar">
 <div class="page-menu">
 <div class="tsd-navigation settings">

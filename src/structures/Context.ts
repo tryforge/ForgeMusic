@@ -4,32 +4,41 @@
 */
 
 import { Context as BaseContext, IContextCache, IRunnable, IStates, Sendable } from "@tryforge/forgescript"
-import { GuildQueue, Track, type BiquadFilters, type QueueFilters } from "discord-player"
-import type {
-    CommonResamplerFilterPreset,
-    CompressorParameters,
-    DSPFilter,
-    EqualizerBand,
-    ReverbParameters
-} from "../types"
-import contextNoop from "../functions/contextNoop"
+import {
+    GuildQueue,
+    Track,
+    type BiquadFilters,
+    type GuildQueueEvents,
+    type PCMFilters,
+    type PlayerTriggeredReason,
+    type QueueFilters,
+    type TrackSkipReason
+} from "discord-player"
+import type { QueueMetadata } from "../handlers"
 
 export type ExtendedSendable = Sendable | GuildQueue | Track
 
 export interface IExtendedStates extends IStates {
     filters:
     | BiquadFilters
-    | CommonResamplerFilterPreset
-    | ReverbParameters
-    | CompressorParameters
-    | EqualizerBand[]
-    | DSPFilter[]
+    | Parameters<GuildQueueEvents["sampleRateFilterUpdate"]>[1]
+    | PCMFilters[]
     | (keyof QueueFilters)[]
+    reverb: Parameters<GuildQueueEvents["reverbUpdate"]>[1]
+    compressor: Parameters<GuildQueueEvents["compressorUpdate"]>[1]
+    equalizer: Parameters<GuildQueueEvents["equalizerUpdate"]>[1]
     volume: number
-    rate: number
+    sampleRate: number
 }
 
-export type ExtendedStates = {
+export interface IEventData {
+    seek?: Parameters<GuildQueueEvents["playerSeek"]>[1]
+    skip?: { reason: TrackSkipReason, description: string }
+    trigger?: PlayerTriggeredReason
+    tracks?: Track[]
+}
+
+export type ExtendedStates = IEventData & {
     [K in keyof IExtendedStates]?: {
         old?: IExtendedStates[K] | null
         new?: IExtendedStates[K] | null
@@ -42,7 +51,7 @@ export interface IExtendedRunnable extends IRunnable {
 }
 
 export interface IExtendedContextCache extends IContextCache {
-    queue: GuildQueue | null
+    queue: GuildQueue<QueueMetadata> | null
     track: Track | null
 }
 
@@ -61,7 +70,7 @@ export class Context extends BaseContext {
         return this.runtime.states
     }
 
-    public get queue() {
+    public get queue(): GuildQueue<QueueMetadata> | null {
         return (this.#cache.queue ??=
             "queue" in this.obj
                 ? (this.obj.queue as GuildQueue)
@@ -77,9 +86,5 @@ export class Context extends BaseContext {
                 : this.obj instanceof Track
                     ? this.obj
                     : null)
-    }
-
-    public override get noop(): (...args: any[]) => void {
-        return contextNoop.bind(this)
     }
 }

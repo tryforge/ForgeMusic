@@ -38,14 +38,10 @@
     "optionalDependencies": {
         "ffmpeg-static": "^5.3.0"
     },
-    "peerDependencies": {
-        "@tryforge/forgescript": "^2.8.0",
-        "discord.js": "^14.28.1"
-    },
     "devDependencies": {
         "@tryforge/forgescript": "github:tryforge/ForgeScript#dev",
         "@types/node": "^26.6.12",
-        "discord.js": "^14.28.1",
+        "discord.js": "^14.29.0",
         "prettier": "^3.10.3",
         "typedoc": "^0.28.20",
         "typescript": "^6.0.3"

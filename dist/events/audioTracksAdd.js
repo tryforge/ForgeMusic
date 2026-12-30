@@ -7,7 +7,6 @@ Object.defineProperty(exports, "__esModule", { value: true });
 const forgescript_1 = require("@tryforge/forgescript");
 const MusicEventHandler_1 = require("../handlers/MusicEventHandler");
 const Context_1 = require("../structures/Context");
-// Bulk
 exports.default = new MusicEventHandler_1.MusicEventHandler({
     name: "audioTracksAdd",
     version: "1.0.0",
@@ -19,11 +18,11 @@ exports.default = new MusicEventHandler_1.MusicEventHandler({
                 obj: {
                     channel: queue.metadata.text,
                     guild: queue.guild,
-                    queue,
-                    tracks
+                    queue
                 },
                 client: this,
                 command,
+                states: { tracks },
                 data: command.compiled.code,
             });
             forgescript_1.Interpreter.run(ctx);

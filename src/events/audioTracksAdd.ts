@@ -6,7 +6,7 @@
 import { Interpreter } from "@tryforge/forgescript"
 import { MusicEventHandler } from "../handlers/MusicEventHandler"
 import { Context } from "../structures/Context"
-// Bulk
+
 export default new MusicEventHandler({
     name: "audioTracksAdd",
     version: "1.0.0",
@@ -19,11 +19,11 @@ export default new MusicEventHandler({
                 obj: {
                     channel: queue.metadata.text,
                     guild: queue.guild,
-                    queue,
-                    tracks
+                    queue
                 },
                 client: this,
                 command,
+                states: { tracks },
                 data: command.compiled.code,
             })
 

@@ -6,6 +6,7 @@
 Object.defineProperty(exports, "__esModule", { value: true });
 exports.ForgeMusic = exports.AllEvents = exports.UNSUPPORTED_EVENTS = void 0;
 const forgescript_1 = require("@tryforge/forgescript");
+const discord_js_1 = require("discord.js");
 const discord_player_1 = require("discord-player");
 const managers_1 = require("../managers");
 const package_json_1 = require("../../package.json");
@@ -96,10 +97,22 @@ class ForgeMusic extends forgescript_1.ForgeExtension {
     }
     /**
      * Returns the queue instance of a guild.
-     * @param guild The guild to pull queue from.
+     * @param source The guild to pull queue from, or the context running the code.
      */
-    getQueue(guild) {
+    getQueue(source) {
+        if (source instanceof forgescript_1.Context && source.queue)
+            return source.queue;
+        const guild = source instanceof discord_js_1.Guild ? source : source?.guild;
         return guild ? (this.player.nodes.get(guild) ?? null) : null;
+    }
+    /**
+     * Returns the current track of a guild queue.
+     * @param source The guild to pull current track from, or the context running the code.
+     */
+    getTrack(source) {
+        if (source instanceof forgescript_1.Context && source.track)
+            return source.track;
+        return this.getQueue(source)?.currentTrack ?? null;
     }
     /**
      * Returns the options used when creating a queue for a text channel.

@@ -11,7 +11,7 @@ export default new MusicEventHandler({
     name: "playerTrigger",
     version: "1.0.0",
     description: "Emitted when the audio player is triggered",
-    async listener(queue, track, reason) {
+    async listener(queue, track, trigger) {
         const commands = this.music.commands.get("playerTrigger")
 
         for (const command of commands) {
@@ -24,7 +24,7 @@ export default new MusicEventHandler({
                 },
                 client: this,
                 command,
-                environment: { reason },
+                states: { trigger },
                 data: command.compiled.code,
             })
 

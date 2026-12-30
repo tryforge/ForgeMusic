@@ -23,7 +23,12 @@ exports.default = new MusicEventHandler_1.MusicEventHandler({
                 },
                 client: this,
                 command,
-                environment: { reason, description },
+                states: {
+                    skip: {
+                        reason,
+                        description
+                    }
+                },
                 data: command.compiled.code,
             });
             forgescript_1.Interpreter.run(ctx);

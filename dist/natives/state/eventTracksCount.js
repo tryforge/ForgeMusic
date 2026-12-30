@@ -1,0 +1,18 @@
+"use strict";
+/*
+* SPDX-License-Identifier: LGPL-3.0-or-later
+* Copyright © 2026 BotForge
+*/
+Object.defineProperty(exports, "__esModule", { value: true });
+const forgescript_1 = require("@tryforge/forgescript");
+exports.default = new forgescript_1.NativeFunction({
+    name: "$eventTracksCount",
+    version: "2.0.0",
+    description: "Returns the amount of tracks in a bulk add or remove event",
+    unwrap: true,
+    output: forgescript_1.ArgType.Number,
+    execute(ctx) {
+        return this.success(ctx.extendedStates?.tracks?.length ?? 0);
+    },
+});
+//# sourceMappingURL=eventTracksCount.js.map
