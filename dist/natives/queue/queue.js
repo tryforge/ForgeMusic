@@ -82,9 +82,7 @@ exports.default = new forgescript_1.NativeFunction({
             start,
             run: (field) => this.resolveCode(ctx, field),
         });
-        if (result.error)
-            return result.error;
-        return this.success(result.values.join(sep || "\n"));
+        return this.success(result.values?.join(sep || "\n"));
     },
 });
 //# sourceMappingURL=queue.js.map

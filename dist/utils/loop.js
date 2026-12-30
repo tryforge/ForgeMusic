@@ -28,8 +28,6 @@ async function loopTracks(options) {
             ctx.setEnvironmentKey(trackKey, track);
             ctx.setEnvironmentKey(positionKey, position);
             const result = await run(code);
-            if (!result.success && !result.return)
-                return { error: result };
             if (result.value)
                 values.push(String(result.value));
         }

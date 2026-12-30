@@ -69,7 +69,7 @@ exports.default = new forgescript_1.NativeFunction({
             indicator: indicator || undefined,
             leftChar: leftChar || undefined,
             rightChar: rightChar || undefined,
-            timecodes: timecodes ?? undefined,
+            timecodes: typeof timecodes === "boolean" ? timecodes : undefined,
             separator: separator || undefined,
         }));
     },

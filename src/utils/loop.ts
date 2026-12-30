@@ -72,7 +72,6 @@ export async function loopTracks(options: ITrackLoopOptions): Promise<TrackLoopR
             ctx.setEnvironmentKey(positionKey, position)
 
             const result = await run(code)
-            if (!result.success && !result.return) return { error: result }
             if (result.value) values.push(String(result.value))
         }
     } finally {
