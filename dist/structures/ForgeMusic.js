@@ -1,7 +1,7 @@
 "use strict";
 /*
 * SPDX-License-Identifier: LGPL-3.0-or-later
-* Copyright © 2026 BotForge
+* Copyright © 2027 BotForge
 */
 Object.defineProperty(exports, "__esModule", { value: true });
 exports.ForgeMusic = exports.AllEvents = exports.UNSUPPORTED_EVENTS = void 0;
@@ -19,10 +19,13 @@ exports.UNSUPPORTED_EVENTS = [
     discord_player_1.GuildQueueEvent.WillAutoPlay,
     discord_player_1.GuildQueueEvent.WillPlayTrack,
 ];
+function isUnsupported(event) {
+    return exports.UNSUPPORTED_EVENTS.includes(event);
+}
 /**
  * Every event supported by this extension.
  */
-exports.AllEvents = Object.values(discord_player_1.GuildQueueEvent).filter((event) => !exports.UNSUPPORTED_EVENTS.includes(event));
+exports.AllEvents = Object.values(discord_player_1.GuildQueueEvent).filter((event) => !isUnsupported(event));
 /**
  * The events that must always be listened to, otherwise `discord-player` throws.
  */
@@ -43,6 +46,7 @@ class ForgeMusic extends forgescript_1.ForgeExtension {
     name = "forge.music";
     description = package_json_1.description;
     version = package_json_1.version;
+    requiredIntents = ["GuildVoiceStates"];
     /**
      * The {@link Player} instance used by this extension.
      */
@@ -63,17 +67,14 @@ class ForgeMusic extends forgescript_1.ForgeExtension {
         super();
         this.options = options;
         const requested = options.events === "all" ? exports.AllEvents : (options.events ?? []);
-        const invalid = requested.filter((event) => exports.UNSUPPORTED_EVENTS.includes(event));
+        const invalid = requested.filter(isUnsupported);
         if (invalid.length) {
-            throw new Error(`[ForgeMusic] Unsupported events: ${invalid.join(", ")}`);
+            throw new Error(`[${this.constructor.name}] Unsupported events: ${invalid.join(", ")}`);
         }
         this.events = [...new Set([...REQUIRED_EVENTS, ...requested])];
     }
     init(client) {
         client.music = this;
-        if (!client.options.intents.has("GuildVoiceStates")) {
-            forgescript_1.Logger.warn(`[ForgeMusic] Intent "GuildVoiceStates" must be defined for the extension to function.`);
-        }
         this.player = new discord_player_1.Player(client, this.options.playerOptions);
         this.commands = new managers_1.MusicCommandManager(client);
         this.load(this.nativesLocation);
@@ -81,8 +82,8 @@ class ForgeMusic extends forgescript_1.ForgeExtension {
         client.events.load(managers_1.HandlerName, this.events);
         if (this.options.extractors?.length) {
             this.ready = this.addExtractors(...this.options.extractors)
-                .then(() => forgescript_1.Logger.info("[ForgeMusic] Extractors loaded successfully!"))
-                .catch((error) => forgescript_1.Logger.error(`[ForgeMusic] Unable to load extractors: ${error}`));
+                .then(() => this.logger.info("Extractors loaded successfully!"))
+                .catch((error) => this.logger.error("Unable to load extractors:", error));
         }
     }
     /**

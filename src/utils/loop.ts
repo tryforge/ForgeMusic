@@ -1,6 +1,6 @@
 /*
 * SPDX-License-Identifier: LGPL-3.0-or-later
-* Copyright © 2026 BotForge
+* Copyright © 2027 BotForge
 */
 
 import type { Context, IExtendedCompiledFunctionField, Return } from "@tryforge/forgescript"
@@ -72,6 +72,7 @@ export async function loopTracks(options: ITrackLoopOptions): Promise<TrackLoopR
             ctx.setEnvironmentKey(positionKey, position)
 
             const result = await run(code)
+            if (!result.success && !result.return) return { error: result }
             if (result.value) values.push(String(result.value))
         }
     } finally {

@@ -1,10 +1,10 @@
 /*
 * SPDX-License-Identifier: LGPL-3.0-or-later
-* Copyright © 2026 BotForge
+* Copyright © 2027 BotForge
 */
 
-import { Context, EventManager, ForgeClient, ForgeExtension, Logger } from "@tryforge/forgescript"
-import { Guild, type GuildTextBasedChannel } from "discord.js"
+import { Context, EventManager, ForgeClient, ForgeExtension } from "@tryforge/forgescript"
+import { Guild, type GatewayIntentsString, type GuildTextBasedChannel } from "discord.js"
 import {
     GuildQueueEvent,
     Player,
@@ -32,6 +32,34 @@ export type ExtractorEntry =
     typeof BaseExtractor<any> | readonly [extractor: typeof BaseExtractor<any>, options?: object]
 
 /**
+ * The events that can't be used with this extension.
+ */
+export const UNSUPPORTED_EVENTS = [
+    GuildQueueEvent.VoiceStateUpdate,
+    GuildQueueEvent.WillAutoPlay,
+    GuildQueueEvent.WillPlayTrack,
+] as const
+
+export type UnsupportedGuildQueueEvent = (typeof UNSUPPORTED_EVENTS)[number]
+export type SupportedGuildQueueEvent = Exclude<GuildQueueEvent, UnsupportedGuildQueueEvent>
+
+function isUnsupported(event: GuildQueueEvent): event is UnsupportedGuildQueueEvent {
+    return (UNSUPPORTED_EVENTS as readonly GuildQueueEvent[]).includes(event)
+}
+
+/**
+ * Every event supported by this extension.
+ */
+export const AllEvents = Object.values(GuildQueueEvent).filter(
+    (event): event is SupportedGuildQueueEvent => !isUnsupported(event)
+)
+
+/**
+ * The events that must always be listened to, otherwise `discord-player` throws.
+ */
+const REQUIRED_EVENTS = [GuildQueueEvent.Error, GuildQueueEvent.PlayerError] as const
+
+/**
  * The options used to configure the extension.
  */
 export interface IForgeMusicOptions {
@@ -40,7 +68,7 @@ export interface IForgeMusicOptions {
      * {@link GuildQueueEvent.Error} and {@link GuildQueueEvent.PlayerError} are always listened to,
      * so you never need to add them.
      */
-    events?: GuildQueueEvent[] | "all"
+    events?: SupportedGuildQueueEvent[] | "all"
 
     /**
      * The extractors (audio providers) to register when the extension starts.
@@ -62,27 +90,6 @@ export interface IForgeMusicOptions {
 }
 
 /**
- * The events that can't be used with this extension.
- */
-export const UNSUPPORTED_EVENTS: readonly GuildQueueEvent[] = [
-    GuildQueueEvent.VoiceStateUpdate,
-    GuildQueueEvent.WillAutoPlay,
-    GuildQueueEvent.WillPlayTrack,
-]
-
-/**
- * Every event supported by this extension.
- */
-export const AllEvents: GuildQueueEvent[] = Object.values(GuildQueueEvent).filter(
-    (event) => !UNSUPPORTED_EVENTS.includes(event)
-)
-
-/**
- * The events that must always be listened to, otherwise `discord-player` throws.
- */
-const REQUIRED_EVENTS = [GuildQueueEvent.Error, GuildQueueEvent.PlayerError]
-
-/**
  * The entrypoint of the extension.
  * 
  * @example
@@ -97,6 +104,8 @@ export class ForgeMusic extends ForgeExtension {
     public name = "forge.music"
     public description = description
     public version = version
+
+    public requiredIntents: GatewayIntentsString[] = ["GuildVoiceStates"]
 
     /**
      * The {@link Player} instance used by this extension.
@@ -113,27 +122,23 @@ export class ForgeMusic extends ForgeExtension {
     /**
      * The events this extension listens to.
      */
-    public readonly events: GuildQueueEvent[]
+    public readonly events: SupportedGuildQueueEvent[]
 
     public constructor(private readonly options: IForgeMusicOptions = {}) {
         super()
 
-        const requested = options.events === "all" ? AllEvents : (options.events ?? [])
-        const invalid = requested.filter((event) => UNSUPPORTED_EVENTS.includes(event))
+        const requested: GuildQueueEvent[] = options.events === "all" ? AllEvents : (options.events ?? [])
+        const invalid = requested.filter(isUnsupported)
 
         if (invalid.length) {
-            throw new Error(`[ForgeMusic] Unsupported events: ${invalid.join(", ")}`)
+            throw new Error(`[${this.constructor.name}] Unsupported events: ${invalid.join(", ")}`)
         }
 
-        this.events = [...new Set([...REQUIRED_EVENTS, ...requested])]
+        this.events = [...new Set([...REQUIRED_EVENTS, ...requested as SupportedGuildQueueEvent[]])]
     }
 
     public init(client: ForgeClient) {
         client.music = this
-
-        if (!client.options.intents.has("GuildVoiceStates")) {
-            Logger.warn(`[ForgeMusic] Intent "GuildVoiceStates" must be defined for the extension to function.`)
-        }
 
         this.player = new Player(client, this.options.playerOptions)
         this.commands = new MusicCommandManager(client)
@@ -145,8 +150,8 @@ export class ForgeMusic extends ForgeExtension {
 
         if (this.options.extractors?.length) {
             this.ready = this.addExtractors(...this.options.extractors)
-                .then(() => Logger.info("[ForgeMusic] Extractors loaded successfully!"))
-                .catch((error) => Logger.error(`[ForgeMusic] Unable to load extractors: ${error}`))
+                .then(() => this.logger.info("Extractors loaded successfully!"))
+                .catch((error) => this.logger.error("Unable to load extractors:", error))
         }
     }
 

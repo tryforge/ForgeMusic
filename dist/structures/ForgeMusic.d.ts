@@ -1,5 +1,5 @@
 import { Context, ForgeClient, ForgeExtension } from "@tryforge/forgescript";
-import { Guild, type GuildTextBasedChannel } from "discord.js";
+import { Guild, type GatewayIntentsString, type GuildTextBasedChannel } from "discord.js";
 import { GuildQueueEvent, Player, type BaseExtractor, type GuildNodeCreateOptions, type GuildQueue, type PlayerInitOptions, type Track } from "discord-player";
 import type { ExtendedStates } from "../structures";
 import type { QueueMetadata } from "../handlers";
@@ -14,6 +14,16 @@ import { MusicCommandManager } from "../managers";
  */
 export type ExtractorEntry = typeof BaseExtractor<any> | readonly [extractor: typeof BaseExtractor<any>, options?: object];
 /**
+ * The events that can't be used with this extension.
+ */
+export declare const UNSUPPORTED_EVENTS: readonly ["voiceStateUpdate", "willAutoPlay", "willPlayTrack"];
+export type UnsupportedGuildQueueEvent = (typeof UNSUPPORTED_EVENTS)[number];
+export type SupportedGuildQueueEvent = Exclude<GuildQueueEvent, UnsupportedGuildQueueEvent>;
+/**
+ * Every event supported by this extension.
+ */
+export declare const AllEvents: SupportedGuildQueueEvent[];
+/**
  * The options used to configure the extension.
  */
 export interface IForgeMusicOptions {
@@ -22,7 +32,7 @@ export interface IForgeMusicOptions {
      * {@link GuildQueueEvent.Error} and {@link GuildQueueEvent.PlayerError} are always listened to,
      * so you never need to add them.
      */
-    events?: GuildQueueEvent[] | "all";
+    events?: SupportedGuildQueueEvent[] | "all";
     /**
      * The extractors (audio providers) to register when the extension starts.
      *
@@ -40,14 +50,6 @@ export interface IForgeMusicOptions {
     playerOptions?: PlayerInitOptions;
 }
 /**
- * The events that can't be used with this extension.
- */
-export declare const UNSUPPORTED_EVENTS: readonly GuildQueueEvent[];
-/**
- * Every event supported by this extension.
- */
-export declare const AllEvents: GuildQueueEvent[];
-/**
  * The entrypoint of the extension.
  *
  * @example
@@ -63,6 +65,7 @@ export declare class ForgeMusic extends ForgeExtension {
     name: string;
     description: string;
     version: string;
+    requiredIntents: GatewayIntentsString[];
     /**
      * The {@link Player} instance used by this extension.
      */
@@ -78,7 +81,7 @@ export declare class ForgeMusic extends ForgeExtension {
     /**
      * The events this extension listens to.
      */
-    readonly events: GuildQueueEvent[];
+    readonly events: SupportedGuildQueueEvent[];
     constructor(options?: IForgeMusicOptions);
     init(client: ForgeClient): void;
     /**

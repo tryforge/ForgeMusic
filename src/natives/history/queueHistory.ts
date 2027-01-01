@@ -1,6 +1,6 @@
 /*
 * SPDX-License-Identifier: LGPL-3.0-or-later
-* Copyright © 2026 BotForge
+* Copyright © 2027 BotForge
 */
 
 import { ArgType, type IExtendedCompiledFunctionField, NativeFunction } from "@tryforge/forgescript"
@@ -16,7 +16,6 @@ export default new NativeFunction({
         {
             name: "guild ID",
             description: "The guild to pull queue from",
-            required: true,
             rest: false,
             type: ArgType.Guild,
         },
@@ -84,7 +83,8 @@ export default new NativeFunction({
             start,
             run: (field) => this.resolveCode(ctx, field),
         })
+        if (result.error) return result.error
 
-        return this.success(result.values?.join(sep || "\n"))
+        return this.success(result.values.join(sep || "\n"))
     },
 })

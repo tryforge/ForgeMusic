@@ -1,7 +1,7 @@
 "use strict";
 /*
 * SPDX-License-Identifier: LGPL-3.0-or-later
-* Copyright © 2026 BotForge
+* Copyright © 2027 BotForge
 */
 Object.defineProperty(exports, "__esModule", { value: true });
 exports.POSITION_VARIABLE = exports.TRACK_VARIABLE = void 0;
@@ -28,6 +28,8 @@ async function loopTracks(options) {
             ctx.setEnvironmentKey(trackKey, track);
             ctx.setEnvironmentKey(positionKey, position);
             const result = await run(code);
+            if (!result.success && !result.return)
+                return { error: result };
             if (result.value)
                 values.push(String(result.value));
         }
