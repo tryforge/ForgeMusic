@@ -23,7 +23,7 @@ exports.default = new forgescript_1.NativeFunction({
     output: forgescript_1.ArgType.String,
     execute(ctx, [name]) {
         const needle = name.toLowerCase();
-        const extractor = [...ctx.client.music.player.extractors.store.values()].find((ex) => ex.identifier.toLowerCase().includes(needle) || ex.constructor.name.toLowerCase().includes(needle));
+        const extractor = [...ctx.client.music.player.extractors.store.values()].find((x) => x.identifier.toLowerCase().includes(needle) || x.constructor.name.toLowerCase().includes(needle));
         return this.success(extractor?.identifier);
     },
 });

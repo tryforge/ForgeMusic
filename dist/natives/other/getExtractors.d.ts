@@ -7,4 +7,4 @@ declare const _default: NativeFunction<[{
     default: string;
 }], true, false>;
 export default _default;
-//# sourceMappingURL=getAvailableProviders.d.ts.map
+//# sourceMappingURL=getExtractors.d.ts.map

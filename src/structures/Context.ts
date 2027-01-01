@@ -12,6 +12,7 @@ import {
     type PCMFilters,
     type PlayerTriggeredReason,
     type QueueFilters,
+    type SearchOptions,
     type TrackSkipReason
 } from "discord-player"
 import type { QueueMetadata } from "../handlers"
@@ -58,6 +59,8 @@ export interface IExtendedContextCache extends IContextCache {
 export class Context extends BaseContext {
     #cache: Partial<IExtendedContextCache> = {}
 
+    searchOptions: SearchOptions = {}
+
     public constructor(public readonly runtime: IExtendedRunnable) {
         super(runtime)
     }
@@ -86,5 +89,9 @@ export class Context extends BaseContext {
                 : this.obj instanceof Track
                     ? this.obj
                     : null)
+    }
+
+    public clearSearchOptions() {
+        this.searchOptions = {}
     }
 }

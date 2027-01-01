@@ -5,15 +5,14 @@
 */
 Object.defineProperty(exports, "__esModule", { value: true });
 const forgescript_1 = require("@tryforge/forgescript");
-const discord_player_1 = require("discord-player");
-const format_1 = require("../../utils/format");
+const loop_1 = require("../../utils/loop");
 exports.default = new forgescript_1.NativeFunction({
     name: "$searchTrack",
     version: "1.0.0",
     description: "Searches for tracks using the given query",
     aliases: ["$searchTracks"],
     brackets: true,
-    unwrap: true,
+    unwrap: false,
     args: [
         {
             name: "query",
@@ -23,31 +22,11 @@ exports.default = new forgescript_1.NativeFunction({
             type: forgescript_1.ArgType.String,
         },
         {
-            name: "text",
-            description: "The template of each result. Supports {position} and {track.*} placeholders",
-            required: true,
+            name: "index",
+            description: "The index of the first result, starting at 0",
             rest: false,
-            type: forgescript_1.ArgType.String,
-        },
-        {
-            name: "separator",
-            description: "The separator to use for each result",
-            rest: false,
-            type: forgescript_1.ArgType.String,
-            default: ", ",
-        },
-        {
-            name: "engine",
-            description: "The search engine. Can be an extractor identifier (e.g. ext:name)",
-            rest: false,
-            type: forgescript_1.ArgType.String,
-        },
-        {
-            name: "fallback",
-            description: "The fallback search engine to use",
-            rest: false,
-            type: forgescript_1.ArgType.Enum,
-            enum: discord_player_1.QueryType,
+            type: forgescript_1.ArgType.Number,
+            default: 0,
         },
         {
             name: "limit",
@@ -56,39 +35,75 @@ exports.default = new forgescript_1.NativeFunction({
             type: forgescript_1.ArgType.Number,
         },
         {
-            name: "add to player",
+            name: "addToPlayer",
             description: "Whether to add the results to the queue",
             rest: false,
             type: forgescript_1.ArgType.Boolean,
+            default: false,
         },
         {
-            name: "blocked extractors",
-            description: "The list of extractors to block",
+            name: "separator",
+            description: "The separator to use between each result, defaults to a new line",
+            rest: false,
             type: forgescript_1.ArgType.String,
-            required: false,
-            rest: true,
+            default: "\n",
+        },
+        {
+            name: "code",
+            description: "The code to execute for each track, remember to use $return",
+            rest: false,
+            type: forgescript_1.ArgType.String,
+        },
+        {
+            name: "envTrack",
+            description: "The variable name that holds the track, read with $env[<name>;<property>]. Defaults to `track`",
+            rest: false,
+            type: forgescript_1.ArgType.String,
+            default: "track",
+        },
+        {
+            name: "envPosition",
+            description: "The variable name that holds the position, read with $env[<name>]. Defaults to `position`",
+            rest: false,
+            type: forgescript_1.ArgType.String,
+            default: "position",
         },
     ],
-    async execute(ctx, [query, text, sep, engine, fallbackEngine, limit, addToPlayer, blocked]) {
+    output: forgescript_1.ArgType.String,
+    async execute(ctx) {
+        const code = this.data.fields[5];
+        const { args, return: rt } = await this.resolveMultipleArgs(ctx, 0, 1, 2, 3, 4, 6, 7);
+        if (!this.isValidReturnType(rt))
+            return rt;
+        const [query, index, limit, addToPlayer, sep, trackVar, positionVar] = args;
         const music = ctx.client.music;
         await music.ready;
-        const result = await music.player
-            .search(query, {
-            searchEngine: (engine || undefined),
-            fallbackSearchEngine: fallbackEngine || undefined,
-            blockExtractors: blocked.length ? blocked : undefined,
-            requestedBy: ctx.user ?? undefined,
-        })
-            .catch(ctx.noop);
-        const tracks = limit ? result?.tracks.slice(0, limit) : result?.tracks;
+        const result = await music.player.search(query, {
+            ...ctx.searchOptions,
+            requestedBy: addToPlayer ? ctx.user ?? undefined : undefined,
+        }).catch(ctx.noop);
+        ctx.clearSearchOptions();
+        const start = Math.max(index || 0, 0);
+        const tracks = result?.tracks.slice(start, limit ? start + limit : undefined);
         if (!tracks?.length)
             return this.success();
         if (addToPlayer && ctx.guild) {
-            const queue = ctx.client.music.getQueue(ctx) ??
+            const queue = music.getQueue(ctx) ??
                 music.player.nodes.create(ctx.guild.id, music.createQueueOptions(ctx.channel));
             queue.addTrack(tracks);
         }
-        return this.success((0, format_1.formatTracks)(tracks, text, sep ?? ", "));
+        const looped = await (0, loop_1.loopTracks)({
+            ctx,
+            tracks,
+            code,
+            trackVar,
+            positionVar,
+            start,
+            run: (field) => this.resolveCode(ctx, field),
+        });
+        if (looped.error)
+            return looped.error;
+        return this.success(looped.values.join(sep || "\n"));
     },
 });
 //# sourceMappingURL=searchTrack.js.map

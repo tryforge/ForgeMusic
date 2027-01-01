@@ -46,6 +46,7 @@ class ForgeMusic extends forgescript_1.ForgeExtension {
     name = "forge.music";
     description = package_json_1.description;
     version = package_json_1.version;
+    targetVersions = [">=2.9.0"];
     requiredIntents = ["GuildVoiceStates"];
     /**
      * The {@link Player} instance used by this extension.

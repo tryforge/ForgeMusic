@@ -1,6 +1,6 @@
 import { Context, ForgeClient, ForgeExtension } from "@tryforge/forgescript";
 import { Guild, type GatewayIntentsString, type GuildTextBasedChannel } from "discord.js";
-import { GuildQueueEvent, Player, type BaseExtractor, type GuildNodeCreateOptions, type GuildQueue, type PlayerInitOptions, type Track } from "discord-player";
+import { GuildQueueEvent, Player, type BaseExtractor, type GuildNodeCreateOptions, type GuildQueue, type PlayerInitOptions, type SearchOptions, type Track } from "discord-player";
 import type { ExtendedStates } from "../structures";
 import type { QueueMetadata } from "../handlers";
 import { MusicCommandManager } from "../managers";
@@ -65,6 +65,7 @@ export declare class ForgeMusic extends ForgeExtension {
     name: string;
     description: string;
     version: string;
+    targetVersions: string[];
     requiredIntents: GatewayIntentsString[];
     /**
      * The {@link Player} instance used by this extension.
@@ -115,9 +116,11 @@ export declare class ForgeMusic extends ForgeExtension {
 }
 declare module "@tryforge/forgescript" {
     interface Context {
+        searchOptions: SearchOptions;
         extendedStates?: ExtendedStates;
         queue: GuildQueue<QueueMetadata> | null;
         track: Track | null;
+        clearSearchOptions(): void;
     }
     interface ForgeClient {
         /**

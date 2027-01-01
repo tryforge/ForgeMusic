@@ -6,9 +6,10 @@
 Object.defineProperty(exports, "__esModule", { value: true });
 const forgescript_1 = require("@tryforge/forgescript");
 exports.default = new forgescript_1.NativeFunction({
-    name: "$getAvailableProviders",
+    name: "$getExtractors",
     version: "1.0.0",
     description: "Returns the available audio providers",
+    aliases: ["$getAvailableProviders"],
     brackets: false,
     unwrap: true,
     args: [
@@ -26,4 +27,4 @@ exports.default = new forgescript_1.NativeFunction({
         return this.success(names.join(sep ?? ", "));
     },
 });
-//# sourceMappingURL=getAvailableProviders.js.map
+//# sourceMappingURL=getExtractors.js.map

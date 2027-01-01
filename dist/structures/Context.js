@@ -10,6 +10,7 @@ const discord_player_1 = require("discord-player");
 class Context extends forgescript_1.Context {
     runtime;
     #cache = {};
+    searchOptions = {};
     constructor(runtime) {
         super(runtime);
         this.runtime = runtime;
@@ -35,6 +36,9 @@ class Context extends forgescript_1.Context {
                 : this.obj instanceof discord_player_1.Track
                     ? this.obj
                     : null);
+    }
+    clearSearchOptions() {
+        this.searchOptions = {};
     }
 }
 exports.Context = Context;

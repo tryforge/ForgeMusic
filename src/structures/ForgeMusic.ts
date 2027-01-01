@@ -12,6 +12,7 @@ import {
     type GuildNodeCreateOptions,
     type GuildQueue,
     type PlayerInitOptions,
+    type SearchOptions,
     type Track
 } from "discord-player"
 import type { ExtendedStates } from "../structures"
@@ -105,6 +106,7 @@ export class ForgeMusic extends ForgeExtension {
     public description = description
     public version = version
 
+    public targetVersions = [">=2.9.0"]
     public requiredIntents: GatewayIntentsString[] = ["GuildVoiceStates"]
 
     /**
@@ -210,9 +212,11 @@ export class ForgeMusic extends ForgeExtension {
 
 declare module "@tryforge/forgescript" {
     interface Context {
+        searchOptions: SearchOptions
         extendedStates?: ExtendedStates
         queue: GuildQueue<QueueMetadata> | null
         track: Track | null
+        clearSearchOptions(): void
     }
     interface ForgeClient {
         /**

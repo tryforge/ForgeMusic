@@ -1,5 +1,5 @@
 import { Context as BaseContext, IContextCache, IRunnable, IStates, Sendable } from "@tryforge/forgescript";
-import { GuildQueue, Track, type BiquadFilters, type GuildQueueEvents, type PCMFilters, type PlayerTriggeredReason, type QueueFilters, type TrackSkipReason } from "discord-player";
+import { GuildQueue, Track, type BiquadFilters, type GuildQueueEvents, type PCMFilters, type PlayerTriggeredReason, type QueueFilters, type SearchOptions, type TrackSkipReason } from "discord-player";
 import type { QueueMetadata } from "../handlers";
 export type ExtendedSendable = Sendable | GuildQueue | Track;
 export interface IExtendedStates extends IStates {
@@ -36,10 +36,12 @@ export interface IExtendedContextCache extends IContextCache {
 export declare class Context extends BaseContext {
     #private;
     readonly runtime: IExtendedRunnable;
+    searchOptions: SearchOptions;
     constructor(runtime: IExtendedRunnable);
     get obj(): ExtendedSendable;
     get extendedStates(): ExtendedStates | undefined;
     get queue(): GuildQueue<QueueMetadata> | null;
     get track(): Track<any> | null;
+    clearSearchOptions(): void;
 }
 //# sourceMappingURL=Context.d.ts.map

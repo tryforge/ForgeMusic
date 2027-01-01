@@ -64,7 +64,9 @@ export async function loopTracks(options: ITrackLoopOptions): Promise<TrackLoopR
             const position = start + i + 1
 
             if (!code) {
-                values.push(`${position}. ${track.toString()} | ${track.requestedBy?.toString() ?? "Unknown"}`)
+                values.push(
+                    `${position}. ${track.toString()}${track.requestedBy ? ` | ${track.requestedBy.toString()}` : ""}`
+                )
                 continue
             }
 

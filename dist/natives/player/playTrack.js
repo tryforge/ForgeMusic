@@ -5,7 +5,6 @@
 */
 Object.defineProperty(exports, "__esModule", { value: true });
 const forgescript_1 = require("@tryforge/forgescript");
-const discord_player_1 = require("discord-player");
 exports.default = new forgescript_1.NativeFunction({
     name: "$playTrack",
     version: "1.0.0",
@@ -28,38 +27,18 @@ exports.default = new forgescript_1.NativeFunction({
             rest: false,
             type: forgescript_1.ArgType.String,
         },
-        {
-            name: "engine",
-            description: "The search engine. Can be an extractor identifier (e.g. ext:name)",
-            rest: false,
-            type: forgescript_1.ArgType.String,
-        },
-        {
-            name: "fallback",
-            description: "The fallback search engine to use",
-            rest: false,
-            type: forgescript_1.ArgType.Enum,
-            enum: discord_player_1.QueryType,
-        },
-        {
-            name: "blocked extractors",
-            description: "The list of extractors to block",
-            type: forgescript_1.ArgType.String,
-            required: false,
-            rest: true,
-        },
     ],
     output: forgescript_1.ArgType.Boolean,
-    async execute(ctx, [voice, query, engine, fallbackEngine, blocked]) {
+    async execute(ctx, [voice, query]) {
         const music = ctx.client.music;
         await music.ready;
+        const options = ctx.searchOptions;
+        ctx.clearSearchOptions();
         try {
             await music.player.play(voice, query, {
+                ...options,
                 nodeOptions: music.createQueueOptions(ctx.channel),
-                searchEngine: (engine || undefined),
-                fallbackSearchEngine: fallbackEngine || undefined,
-                blockExtractors: blocked.length ? blocked : undefined,
-                requestedBy: ctx.user ?? undefined,
+                requestedBy: ctx.user ?? undefined
             });
             return this.success(true);
         }

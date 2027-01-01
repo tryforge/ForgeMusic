@@ -22,7 +22,7 @@ async function loopTracks(options) {
             const track = tracks[i];
             const position = start + i + 1;
             if (!code) {
-                values.push(`${position}. ${track.toString()} | ${track.requestedBy?.toString() ?? "Unknown"}`);
+                values.push(`${position}. ${track.toString()}${track.requestedBy ? ` | ${track.requestedBy.toString()}` : ""}`);
                 continue;
             }
             ctx.setEnvironmentKey(trackKey, track);
